@@ -334,7 +334,7 @@ export function cookDeltas(lines,inv){const D=[],miss=[];const left=new Map(inv.
 export function buyDeltas(item,qty,unit,inv){const c=info(item);if(c.level||qty==null){const r=inv.find(r=>r.item===item&&!r.leftover);return[r?{id:r.id,level:'full'}:{item,level:'full',loc:locFor(item)}]}
   const b=conv(item,qty,unit);const r=inv.find(r=>r.item===item&&!r.leftover&&r.unit===b.unit&&!r.use_by);return[r?{id:r.id,delta:b.qty}:{item,qty:b.qty,unit:b.unit,loc:locFor(item)}]}
 // cheapest way to buy `qty` of an item from one store's offers
-export function bestOffer(offers,item,qty,unit,bulk){let best=null;for(const o of offers){const s=conv(item,+o.size,o.unit);let n=1;if(qty!=null&&unit){if(s.unit!==unit)continue;n=Math.max(1,Math.ceil(qty/s.qty-.03))}const cost=n*o.price,per=o.price/s.qty,k=bulk?per:cost+per*1e-4;if(!best||k<best.k)best={o,n,cost,per,k,size:s}}return best}
+export function bestOffer(offers,item,qty,unit,bulk){let best=null;for(const o of offers){const s=conv(item,+o.size,o.unit);let n=1;if(qty!=null&&unit){if(s.unit!==unit)continue;n=Math.max(1,Math.ceil(qty/s.qty-.05))}const cost=n*o.price,per=o.price/s.qty,k=bulk?per:cost+per*1e-4;if(!best||k<best.k)best={o,n,cost,per,k,size:s}}return best}
 // choose stores: every combination up to `max`, each extra stop has to save more than stopCost
 export function planStores(list,prices,stores,{max=2,stopCost=5,bulk=false}={}){const on=stores.filter(s=>s.enabled).map(s=>s.k),opt=new Map(),priced=[],unpriced=[];
   for(const it of list){const m={};for(const k of on){const b=bestOffer(prices.filter(p=>p.item===it.item&&p.store===k),it.item,it.qty,it.unit,bulk);if(b)m[k]=b}if(Object.keys(m).length){opt.set(it,m);priced.push(it)}else unpriced.push(it)}
