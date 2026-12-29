@@ -57,6 +57,7 @@ th .pks{grid-template-columns:1fr;gap:4px;margin-top:6px}th .pks select{font-siz
 .pc{padding:4px 6px;border-radius:8px}.pc.low{background:var(--pt)}.pc.pk{box-shadow:inset 0 0 0 2px var(--p)}.pc .row{font-size:13px;color:var(--mute)}.pc .row b{font-size:15px;color:var(--ink)}.pc .st{display:block;color:var(--p);font-size:13px}.pn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.3}.pn a{color:var(--mute)}.also summary{min-height:32px;font-size:12.5px;color:var(--mute);font-weight:500;padding-left:6px}
 .how{margin:8px 0 0;padding-left:20px;display:grid;gap:7px;font-size:15.5px}
 summary::after{content:'';flex:none;width:8px;height:8px;margin:0 5px 3px 10px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-3px}summary::-webkit-details-marker{display:none}
+.aways{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aways .btn{min-height:44px}.meal.away b{color:var(--sun)}.meal.away.done b{color:var(--mute)}
 /* ---------- desktop ---------- */
 @media(min-width:1000px){
 .dsk{display:block}.mob{display:none}
@@ -73,7 +74,7 @@ nav button:hover,.chip:not([aria-pressed=true]):hover,.meal:hover,.it button.b:h
 .day>div:nth-child(2){flex:1}.day .dt{text-align:left;display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}
 .day .ico{width:100%;height:40px}.day .ico:hover{background:var(--pt)}.day .none{font-size:14px;padding:6px 2px}
 .meal{padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;font-size:14.5px;line-height:1.3;overflow-wrap:break-word}.meal:last-child{border:1px solid var(--line)}
-.meal[draggable]{cursor:grab}.meal .m{font-size:13px}.mi{display:block;width:100%;height:76px;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.meal[draggable]{cursor:grab}.meal.away{background:var(--sunt);border-color:transparent}.meal .m{font-size:13px}.mi{display:block;width:100%;height:76px;object-fit:cover;border-radius:8px;margin-bottom:6px}
 .day.over{outline:3px solid var(--p);outline-offset:-1px}
 [data-a=fill]{width:auto}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;align-items:start}.two-up{grid-template-columns:1fr 1fr;margin-top:20px}
