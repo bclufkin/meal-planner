@@ -32,7 +32,13 @@ baking chocolate|chocolate(?!.*(milk|syrup|wafer|sauce))|Baking|g|170
 espresso powder|espresso|instant coffee|Baking|ml|||L
 coffee|coffee|Drinks|g|85
 vanilla extract|vanilla(?!.*(pudding|ice cream|yogurt|wafer|vodka))|Baking|ml|||L
+peppermint extract|(peppermint|mint) extract|Baking|ml|||L
+lemon extract|lemon extract|Baking|ml|||L
+almond extract|almond extract|Baking|ml|||L
+maple extract|maple (extract|emulsion|flavor)|Baking|ml|||L
 extract|extract|Baking|ml|||L
+basil pesto|pesto|Pantry|g|250
+marmalade or jam|marmalade|\\bjam\\b|preserves|Pantry|ml|320
 molasses|molasses|Baking|ml|337||L
 corn syrup|corn syrup|golden syrup|Baking|ml|328||L
 maple syrup|maple syrup|Baking|ml|322
@@ -40,7 +46,7 @@ honey|honey(?!.*(mustard|crisp))|Baking|ml|340
 oats|oats|oatmeal|Breakfast|g|90
 cream of tartar|cream of tartar|Baking|ml|||L
 gelatin|gelatin|Baking|g|150|7
-sprinkles|sprinkle(s| )|nonpareil|Baking|g|160
+sprinkles|sprinkles\\b|jimmies|nonpareil|Baking|g|160
 pie crust|pie (crust|shell|dough)|Refrigerated|ct
 puff pastry|puff pastry|Frozen|g||245
 graham crackers|graham|Snacks|g|100|15
@@ -49,6 +55,7 @@ sour cream|sour cream|Dairy & eggs|g|230
 buttermilk|buttermilk|Dairy & eggs|ml|245
 peanut butter|peanut butter(?!.*(cookie|cup))|Pantry|g|258
 butternut squash|butternut|Produce|g|140|1100
+margarine|margarine|Dairy & eggs|g|227|113
 butter|butter(?!.*(scotch|nut|finger|lettuce|cracker|flavor))|Dairy & eggs|g|227|113
 half and half|half[- &]+(and[- ])?half|Dairy & eggs|ml|242
 heavy cream|(heavy|whipping|double|thickened|light|single) (whipping )?cream|^cream$|Dairy & eggs|ml|238
@@ -142,7 +149,7 @@ marinara sauce|marinara|pasta sauce|spaghetti sauce|Pantry|g|250|680
 canned tomatoes|(canned|crushed|diced|stewed|roasted|whole peeled|peeled).*tomato|tomato.*(can\\b|crushed|juice|undrained)|Pantry|g|245|411
 cherry tomatoes|(cherry|grape) tomato|Produce|g|149|17
 tomatoes|tomato(?!.*soup)|Produce|ct|180|150
-lemon|lemon(?!.*(grass|pepper|extract))|Produce|lemon
+lemon|lemon(?!.*(grass|pepper|extract|powder))|Produce|lemon
 lime|\\blimes?\\b|Produce|lime
 orange|orange(?!.*(extract|liqueur|marmalade))|Produce|orange
 apples|\\bapples?\\b(?!.*(cider|juice|sauce|butter))|Produce|g|110|180
@@ -172,6 +179,7 @@ lasagna noodles|lasagn(a|e)( |$)|Pantry|g||25
 spaghetti|spaghetti|angel hair|linguine|fettucc?ine|bucatini|Pantry|g|100
 pasta|pasta|penne|rigatoni|ziti|macaroni|rotini|farfalle|ditalini|elbow|shells|mafalda|campanelle|Pantry|g|100
 ramen noodles|ramen|noodles?|udon|Pantry|g|60|85
+lemon juice powder|lemon juice powder|Baking|g|144
 quinoa|quinoa|Pantry|g|170
 breadcrumbs|(bread ?|panko)(crumb|\\b.*crumb)|panko|Pantry|g|60
 bread|\\bbread\\b|baguette|brioche|ciabatta|sourdough|bread cube|Bakery|g|40|30
@@ -212,7 +220,6 @@ vinegar|vinegar|Sauces|ml|||L
 miso|miso|Refrigerated|ml|||L
 capers|caper|Pantry|ml|||L
 olives|olive|Pantry|g|135
-marmalade or jam|marmalade|\\bjam\\b|preserves|Pantry|ml|320
 white wine|white wine|sauvignon|chardonnay|pinot grigio|Drinks|ml|236
 red wine|red wine|marsala|sherry|mirin|rice wine|burgundy|Drinks|ml|236
 spirits|vodka|bourbon|\\brum\\b|brandy|whiske?y|\\bgin\\b|vermouth|liqueur|cognac|everclear|Drinks|ml|236
@@ -312,7 +319,7 @@ export const conv=(name,q,u)=>toBase(info(name),+q,u);
 export function parseEntry(t){const p=parseLine(t);if(p.skip)return{item:String(t).trim().toLowerCase(),qty:null,unit:null};return p}
 const nice=x=>{if(x>=20)return String(Math.round(x));const f=Math.floor(x+.02),r=x-f;const F=[[0,''],[.125,'⅛'],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'']];let b=F[0];for(const y of F)if(Math.abs(y[0]-r)<Math.abs(b[0]-r))b=y;if(Math.abs(b[0]-r)>.07)return String(+x.toFixed(x<1?2:1));const w=f+(b[0]===1?1:0);return(w||!b[1]?w:'')+b[1]};
 export function fmt(q,u){if(q==null)return'';if(u==='g'){if(q<14)return Math.max(1,Math.round(q))+' g';return q>=453.6*.98?nice(q/453.6)+' lb':nice(q/28.35)+' oz'}
-  if(u==='ml'){if(q>=3700)return nice(q/3785)+' gal';if(q>=940)return nice(q/946.4)+' qt';if(q>=55)return nice(q/236.6)+' cup'+(q>245?'s':'');if(q>=14)return nice(q/14.787)+' tbsp';return nice(Math.max(.6,q)/4.929)+' tsp'}
+  if(u==='ml'){if(q>=3700)return nice(q/3785)+' gal';if(q>=940)return nice(q/946.4)+' qt';if(q>=55){const c=nice(q/236.6);return c+' cup'+(c==='1'||q<236?'':'s')};if(q>=14)return nice(q/14.787)+' tbsp';return nice(Math.max(.6,q)/4.929)+' tsp'}
   return nice(q)}
 export const pretty=n=>n.charAt(0).toUpperCase()+n.slice(1);
 
@@ -344,3 +351,46 @@ export function planStores(list,prices,stores,{max=2,stopCost=5,bulk=false}={}){
 // rank meals for an empty night
 export function suggest(recipes,plans,S,today){const last=new Map();for(const p of plans){const d=p.day;if(p.recipe_id&&(!last.has(p.recipe_id)||last.get(p.recipe_id)<d))last.set(p.recipe_id,d)}
   return recipes.filter(r=>r.kind==='dinner'&&!r.archived&&r.parsed.length).map(r=>{let have=0,n=0;for(const l of r.parsed){if(l.skip||l.optional||info(l.item).level)continue;n++;if(S.get(l.item)?.rows.some(x=>x.qty>0))have++}const rt=[r.rating_brad,r.rating_wes].filter(Boolean);const avg=rt.length?rt.reduce((a,b)=>a+b)/rt.length:3;const lo=rt.length?Math.min(...rt):3;const ago=last.has(r.id)?(new Date(today)-new Date(last.get(r.id)))/864e5:60;return{r,have,n,ago,score:avg*.7+lo*.5+(n?have/n*3:0)+Math.min(ago,42)/42*2-(ago<8?6:0)-(/thanksgiving|turkey 101|dry-brine|roast turkey/i.test(r.title)?5:0)}}).sort((a,b)=>b.score-a.score)}
+
+// guess the section for a new recipe
+export function guessKind(title,ing=[]){const t=title.toLowerCase(),L=ing.map(x=>parseLine(x).item);
+  if(/pancake|waffle|french toast/.test(t))return'breakfast';
+  if(/cookie|cake|brownie|\bpie\b|tart|muffin|scone|bread|biscuit|roll\b|rolls\b|cobbler|crisp\b|galette|pudding|cheesecake|ice cream|\bbars?\b|donut|doughnut|bun\b|buns\b|frosting|fudge|loaf(?!.*meat)|pastr/.test(t)&&!/meat ?loaf|crab cake|pot pie|shepherd|potato cake/.test(t))return'baking';
+  if(/cocktail|martini|margarita|latte|hot chocolate|lemonade|smoothie|\btea\b|creamer/.test(t))return/smoothie/.test(t)?'breakfast':'drink';
+  if(/pancake|waffle|oatmeal|granola|omelet|frittata|french toast|breakfast/.test(t))return'breakfast';
+  if(/sauce|dressing|vinaigrette|gravy|\bdip\b|marinade|seasoning|\bjam\b/.test(t)&&!/ in | with /.test(t))return'sauce';
+  if(/jerky|trail mix|popcorn|snack/.test(t))return'snack';
+  const meat=L.some(i=>info(i).aisle==='Meat & fish'||i==='tofu');
+  if(!meat&&/bok choy|sprouts|carrots|zucchini|broccoli|cauliflower|green bean|potatoes|squash(?!.*soup)/.test(t)&&!/soup|pasta|risotto|gnocchi|chicken|curry/.test(t))return'side';
+  if(/salad|roasted|side|slaw|mashed|fries|wedges|green beans|brussels|asparagus/.test(t)&&!meat&&!/chicken|turkey|pork|beef|salmon/.test(t))return'side';
+  if(/sandwich|wrap/.test(t))return'lunch';
+  if(!meat&&L.includes('all-purpose flour')&&L.includes('granulated sugar')&&(L.includes('baking powder')||L.includes('baking soda')))return'baking';return'dinner'}
+// turn text read from a cookbook photo into a recipe draft
+export function recipeFromText(text){const amt=/^(\d|[½⅓⅔¼¾⅛⅜⅝⅞]|a pinch|pinch|one |two |three |salt\b|kosher salt|freshly ground|black pepper|cooking spray|nonstick)/i;
+  const unitish=/^\W*(?:[\d½⅓⅔¼¾⅛⅜⅝⅞][\d\s\/.½⅓⅔¼¾⅛⅜⅝⅞\-–]*)\(?\s*(cups?|c\.|tablespoons?|tbsps?\b|teaspoons?|tsps?\b|ounces?|oz\b|pounds?|lbs?\b|grams?|g\b|kg\b|ml\b|cloves?|cans?|sticks?|large|medium|small|bunch|packages?|slices?|stalks?|sprigs?|heads?|pinch|whole|quarts?|pints?|eggs?|-?inch)/i;
+  const verb=/^(\d{1,2}[.)]\s*)?(preheat|heat|mix|stir|combine|bake|cook|add|place|whisk|beat|in a|in the|bring|pour|remove|serve|cut|melt|roll|transfer|cover|let|spread|fold|season|make|line|grease|sprinkle|toss|drain|using|while|meanwhile|divide|arrange|set|reduce|simmer|roast|grill|when|to make|to serve|with|turn|slice|return|put|cool|chill|refrigerate)\b/i;
+  const L=text.replace(/\r/g,'').split('\n').map(x=>x.replace(/[|_~=«»]+/g,' ').replace(/^[\s•*·°®©+>-]+(?=\S)/,'').replace(/\s+/g,' ').trim()).filter(x=>x.length>1&&/[a-z\d½¼¾⅓⅔]/i.test(x));
+  let servings=null;const rest=[];for(const l of L){const m=/^(?:serves|servings?|makes|yields?)\b[:\s]*(?:about\s*)?(\d+)/i.exec(l)||/^(\d+)\s*(?:to\s*\d+\s*)?servings?\b/i.exec(l);if(m&&l.length<60){servings=servings??+m[1];continue}rest.push(l)}
+  const step=l=>verb.test(l)||/^\d{1,2}[.)]\s+[A-Z]/.test(l)&&!unitish.test(l);
+  const isI=l=>/\(check amount\)$/.test(l)||!step(l)&&l.length<90&&(unitish.test(l)||amt.test(l)&&l.length<60&&!/[.!?]$/.test(l)&&!/^\d+$/.test(l)&&!/\b(minutes?|hours?|degrees)\b/i.test(l));
+  const first=rest.findIndex(isI);const head=rest.slice(0,first<0?3:first).filter(l=>/[a-z]{3}/i.test(l)&&l.length<70&&!/^(ingredients|directions|method|prep|cook|total|chapter|page)\b/i.test(l)&&!/[.!?]$/.test(l));
+  const caps=x=>(x.match(/[A-Z]/g)||[]).length/(x.match(/[a-z]/gi)||[1]).length;let title=head.find(l=>caps(l)>.7&&l.length>5)||head[0]||'';if(caps(title)>.7)title=title.toLowerCase().replace(/(^|\s|-)([a-z])/g,(_,a,b)=>a+b.toUpperCase());
+  const ingredients=[],steps=[];let mode='';for(let k=0;k<rest.length;k++){const l=rest[k];if(k<first&&first>=0){if(step(l)){steps.push(l);mode='s'}else if(mode==='s')steps[steps.length-1]+=' '+l;continue}
+    if(/^ingredients:?$/i.test(l)){mode='i';continue}if(/^(directions|method|instructions|preparation|steps):?$/i.test(l)){mode='d';continue}
+    if(isI(l)){ingredients.push(l);mode='i';continue}
+    if(step(l)){const num=/^\d{1,2}[.)]\s/.test(l),prev=steps[steps.length-1];if(prev&&mode==='s'&&!num&&!/[.!?:]$/.test(prev))steps[steps.length-1]+=' '+l;else steps.push(l);mode='s';continue}
+    if(mode==='i'&&l.length<45&&(/^[a-z(]/.test(l)||/,$/.test(ingredients[ingredients.length-1]||''))&&ingredients.length){ingredients[ingredients.length-1]+=' '+l;continue}
+    if(mode==='s'&&steps.length){steps[steps.length-1]+=' '+l;continue}if(l.length>50){steps.push(l);mode='s'}}
+  return{title,servings,ingredients,steps:steps.map(x=>x.replace(/^\d{1,2}[.)]\s*/,'').replace(/(\w)- (?=[a-z])/g,'$1'))}}
+
+// rebuild reading order from word boxes, so an ingredient column beside a method column stays separate
+export function layoutText(lines){const L=lines.map(l=>({w:(l.words||[]).filter(w=>w.text.trim()&&(w.confidence>25||w.text.length<5)&&/[\w½¼¾⅓⅔%¥]/.test(w.text)).map(w=>({t:w.text,a:w.bbox.x0,b:w.bbox.x1,y0:w.bbox.y0,y1:w.bbox.y1})).sort((p,q)=>p.a-q.a)})).filter(l=>l.w.length);if(!L.length)return'';
+  const hs=L.flatMap(l=>l.w.map(w=>w.y1-w.y0)).sort((a,b)=>a-b),h=hs[hs.length>>1]||20;for(const l of L){l.y=l.w.reduce((s,w)=>s+(w.y0+w.y1)/2,0)/l.w.length;l.gaps=[];for(let i=1;i<l.w.length;i++)if(l.w[i].a-l.w[i-1].b>h*1.1)l.gaps.push([l.w[i-1].b,l.w[i].a])}
+  const x0=Math.min(...L.map(l=>l.w[0].a)),x1=Math.max(...L.map(l=>l.w[l.w.length-1].b));let best=null;
+  for(let x=x0+(x1-x0)*.2;x<x0+(x1-x0)*.8;x+=h*.3){let cut=0,left=0,right=0,hit=0;const rows=[];for(const l of L){const cross=l.w.some(w=>w.a<x&&w.b>x);if(cross){cut++;continue}const g=l.gaps.some(g=>g[0]<=x&&g[1]>=x);const le=l.w[l.w.length-1].b<=x,ri=l.w[0].a>=x;if(g){hit++;rows.push(l.y)}else if(le)left++;else if(ri){right++;rows.push(l.y)}else cut++}
+    const sc=hit*2+Math.min(left,right)*2-cut*.4;if((hit>=3||Math.min(left,right)>=4)&&(!best||sc>best.sc))best={x,sc,top:Math.min(...rows),bot:Math.max(...rows)}}
+  const txt=w=>w.map(z=>z.t).join(' ');L.sort((a,b)=>a.y-b.y);if(!best)return L.map(l=>txt(l.w)).join('\n');
+  const A=[],B=[],C=[],E=[];for(const l of L){const cross=l.w.some(w=>w.a<best.x-h*.2&&w.b>best.x+h*.2);const inside=l.y>=best.top-h&&!cross;if(!inside){(l.y<(best.top+best.bot)/2?A:E).push(txt(l.w));continue}const a=l.w.filter(w=>(w.a+w.b)/2<best.x),b=l.w.filter(w=>(w.a+w.b)/2>=best.x);if(a.length)B.push(txt(a));if(b.length)C.push(txt(b))}
+  return[...A,...B,...C,...E].join('\n')}
+// printed fraction glyphs are often misread; make a best guess and flag it
+export function fixFractions(text){const u='(cups?|teaspoons?|tablespoons?|tsps?|tbsps?|pounds?|ounces?|lbs?|oz|sticks?|pints?|quarts?|inch)\\b';return text.split('\n').map(l=>{if(new RegExp('^\\W{0,3}'+u+'\\s+[a-z]','i').test(l))return l.replace(/^\W+/,'')+' (check amount)';const m=new RegExp('^\\W{0,2}(\\d{0,2}?)\\s?((?:[%¥VYyv]|1[4A]|[Il]4)[\\dAaz%,.\'’]{0,2})\\s+(?='+u+')').exec(l);if(!m)return l;const g=m[2];const f=/3|%4|¥4|¥%/.test(g)&&!/^1/.test(g)?'¾':/4|A/.test(g)?'¼':'½';return m[1]+f+' '+l.slice(m[0].length)+' (check amount)'}).join('\n')}
