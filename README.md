@@ -1,1 +1,8 @@
-# meal-planner
+# Meal Planner
+
+A shared meal planner, shopping list and food inventory for one household. Plain HTML and JavaScript served by GitHub Pages, with data in Supabase.
+
+No household data is in this repository. The publishable key in `app.js` is meant to be public; every table also needs the private household code, which is part of the app's private link and is never stored here.
+
+- `food.js` reads ingredient lines, converts units, totals the week and picks stores
+- `app.js` is the interface
