@@ -6,7 +6,9 @@ const UA=[[/^(grams?|gm|g)$/,'g'],[/^(kilograms?|kg)$/,'kg'],[/^(ounces?|oz)$/,'
 const unitOf=w=>{const raw=w.replace(/[.,;:]+$/,'');if(raw==='T')return'tbsp';const x=raw.toLowerCase();for(const[r,u]of UA)if(r.test(x))return u||('~'+x.replace(/(ch|x)es$/,'$1').replace(/^leaves$/,'leaf').replace(/^loaves$/,'loaf').replace(/s$/,''));return null};
 
 // name | match | aisle | base | grams per cup | grams each | L = tracked as full/low/out
-const C=`turkey bacon|turkey bacon|Meat & fish|g|0|28
+const C=`sandwich cookies|sandwich cookies?|Snacks|ct
+string cheese|string cheese|Dairy & eggs|g|0|28
+turkey bacon|turkey bacon|Meat & fish|g|0|15
 bagels|\\bbagels?\\b(?!.*season)|Bakery|ct
 grapes|\\bgrapes\\b|Produce|g|150
 strawberry banana juice|v8.*(juice|strawberry)|strawberry banana juice|Refrigerated|ml
