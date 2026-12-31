@@ -6,3 +6,5 @@ No household data is in this repository. The publishable key in `app.js` is mean
 
 - `food.js` reads ingredient lines, converts units, totals the week and picks stores
 - `app.js` is the interface
+- `smart.js` works out diets, tools, shelf life and defrosting; `routes.js` plans the drive
+- `print.html` is the printable weekly plan; `mac/` holds the optional helper that prints it on a schedule

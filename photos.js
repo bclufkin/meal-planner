@@ -7,7 +7,7 @@ async function ask(q,n){const u='https://commons.wikimedia.org/w/api.php?'+new U
 export const findPhotos=(q,n=12)=>{const p=line.then(()=>ask(q,n));line=p.catch(()=>{});return p};
 const FLUFF=/\b(the|my|our|easy|best|perfect|classic|homemade|simple|ultimate|juicy|world's|quick|favorite|crispy|ingredient|one|two|three|four|five|recipe|lunches|boxes)\b/gi,ANY={breakfast:'breakfast plate',lunch:'lunch plate',dinner:'dinner plate food',side:'vegetable side dish',snack:'snack food',baking:'homemade cake',sauce:'sauce bowl',drink:'cocktail glass'};
 export function photoWords(r){const t=String(r.title||'').replace(/\(.*?\)|\w+'s\s+kitchen/gi,' ').replace(FLUFF,' ').replace(/[^\p{L}' ]+/gu,' ').replace(/\s+/g,' ').trim(),a=t.split(/ with /i)[0].trim(),w=a.split(' ');return[...new Set([t,a,w.slice(-2).join(' '),w.at(-1),ANY[r.kind]||'home cooked food'])].filter(x=>x&&x.length>2)}
-export async function bestPhoto(r){for(const q of photoWords(r)){const L=await findPhotos(q,10);
+export async function bestPhoto(r,used=new Set()){for(const q of photoWords(r)){const L=await findPhotos(q,10);
   // the file name has to mention the dish, which weeds out old book scans and passing mentions
   const w=q.toLowerCase().split(' ').map(x=>x.replace(/(es|s)$/,'')).filter(x=>x.length>2&&x!=='and'),score=p=>w.filter(x=>p.t.toLowerCase().includes(x)).length,need=Math.max(1,Math.ceil(w.length*.6));
-  const best=L.map(p=>[score(p),p]).filter(x=>x[0]>=need).sort((a,b)=>b[0]-a[0])[0];if(best)return best[1]}return null}
+  const best=L.map(p=>[score(p),p]).filter(x=>x[0]>=need&&!used.has(x[1].image)).sort((a,b)=>b[0]-a[0])[0];if(best)return best[1]}return null}

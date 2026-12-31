@@ -6,7 +6,12 @@ const UA=[[/^(grams?|gm|g)$/,'g'],[/^(kilograms?|kg)$/,'kg'],[/^(ounces?|oz)$/,'
 const unitOf=w=>{const raw=w.replace(/[.,;:]+$/,'');if(raw==='T')return'tbsp';const x=raw.toLowerCase();for(const[r,u]of UA)if(r.test(x))return u||('~'+x.replace(/(ch|x)es$/,'$1').replace(/^leaves$/,'leaf').replace(/^loaves$/,'loaf').replace(/s$/,''));return null};
 
 // name | match | aisle | base | grams per cup | grams each | L = tracked as full/low/out
-const C=`sandwich cookies|sandwich cookies?|Snacks|ct
+const C=`deli turkey|(deli|sliced|lunch\\w*|smoked).*turkey|turkey.*(deli|slices|sliced|lunch)|Meat & fish|g|225|28
+cereal|\\bcereals?\\b|granola|Breakfast|g|40
+crackers|(?<!graham )crackers?\\b|Snacks|g|60
+chips|(tortilla|potato|corn) chips|Snacks|g|30
+pears|\\bpears?\\b(?!.*vinegar)|Produce|g|140|178
+sandwich cookies|sandwich cookies?|Snacks|ct
 string cheese|string cheese|Dairy & eggs|g|0|28
 turkey bacon|turkey bacon|Meat & fish|g|0|15
 bagels|\\bbagels?\\b(?!.*season)|Bakery|ct
@@ -346,12 +351,13 @@ export function shortfall(N,S){const buy=[],check=[];for(const e of N.values()){
       const left=q-have;if(left>q*.02&&left>.01){buy.push({...e,qty:left,unit:u,have});any=true}}}
   return{buy,check}}
 // inventory changes for cooking lines [{item,qty,unit}]
-export function cookDeltas(lines,inv){const D=[],miss=[];const left=new Map(inv.map(r=>[r.id,+r.qty||0]));for(const l of lines){if(l.qty==null||info(l.item).level)continue;let q=l.qty;const rows=inv.filter(r=>!r.leftover&&r.item===l.item&&r.qty>0).sort((a,b)=>(a.use_by||'9')<(b.use_by||'9')?-1:1);
+export function cookDeltas(lines,inv){const D=[],miss=[];const left=new Map(inv.map(r=>[r.id,+r.qty||0]));for(const l of lines){if(l.qty==null||info(l.item).level)continue;let q=l.qty;const rows=inv.filter(r=>!r.leftover&&r.item===l.item&&r.qty>0).sort((a,b)=>/^freezer/.test(a.loc)-/^freezer/.test(b.loc)||((a.added_on||'')<(b.added_on||'')?-1:1));
     for(const r of rows){if(q<=1e-6)break;let f=1;if(r.unit!==l.unit){const b=conv(l.item,1,r.unit);if(b.unit!==l.unit||!b.qty)continue;f=b.qty}const t=Math.min(left.get(r.id),q/f);if(t<=0)continue;left.set(r.id,left.get(r.id)-t);q-=t*f;D.push({id:r.id,delta:-t})}
     if(q>l.qty*.05)miss.push({...l,qty:q})}
   const J=new Map();for(const d of D)J.set(d.id,(J.get(d.id)||0)+d.delta);return{deltas:[...J].map(([id,delta])=>({id,delta})),miss}}
-export function buyDeltas(item,qty,unit,inv){const c=info(item);if(c.level||qty==null){const r=inv.find(r=>r.item===item&&!r.leftover);return[r?{id:r.id,level:'full'}:{item,level:'full',loc:locFor(item)}]}
-  const b=conv(item,qty,unit);const r=inv.find(r=>r.item===item&&!r.leftover&&r.unit===b.unit&&!r.use_by);return[r?{id:r.id,delta:b.qty}:{item,qty:b.qty,unit:b.unit,loc:locFor(item)}]}
+// a new purchase is its own lot (so each keeps its own date), except pantry goods, which just top up
+export function buyDeltas(item,qty,unit,inv,loc=locFor(item)){const c=info(item);if(c.level||qty==null){const r=inv.find(r=>r.item===item&&!r.leftover);return[r?{id:r.id,level:'full'}:{item,level:'full',loc}]}
+  const b=conv(item,qty,unit);const r=inv.find(r=>r.item===item&&!r.leftover&&r.unit===b.unit&&r.loc==='pantry'&&loc==='pantry'&&!COUNTER.has(item));return[r?{id:r.id,delta:b.qty}:{item,qty:b.qty,unit:b.unit,loc}]}
 // cheapest way to buy `qty` of an item from one store's offers
 export function bestOffer(offers,item,qty,unit,bulk){let best=null;for(const o of offers){const s=conv(item,+o.size,o.unit);let n=1;if(qty!=null&&unit){if(s.unit!==unit)continue;n=Math.max(1,Math.ceil(qty/s.qty-.05))}const cost=n*o.price,per=o.price/s.qty,k=bulk?per:cost+per*1e-4;if(!best||k<best.k)best={o,n,cost,per,k,size:s}}return best}
 // choose stores: every combination up to `max`, each extra stop has to save more than stopCost
