@@ -1,5 +1,5 @@
 // The weekly plan as a printable book: cover, game plan, shopping list, then one section per recipe.
-import*as F from'./food.js?v=7.0';import{nutrition}from'./nutr.js?v=7.0';import*as X from'./smart.js?v=7.0';
+import*as F from'./food.js?v=7.1';import{nutrition}from'./nutr.js?v=7.1';import*as X from'./smart.js?v=7.1';
 const API='https://odukdqyxjtccofbslypj.supabase.co',PK='sb_publishable_v6jzqMsOU4JArByNtqatug_VhTcI8Tk';
 const key=(/k=([\w-]+)/.exec(location.hash)||[])[1]||localStorage.getItem('mp.key')||'',q=new URLSearchParams(location.search);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
