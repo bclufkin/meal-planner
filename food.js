@@ -6,7 +6,9 @@ const UA=[[/^(grams?|gm|g)$/,'g'],[/^(kilograms?|kg)$/,'kg'],[/^(ounces?|oz)$/,'
 const unitOf=w=>{const raw=w.replace(/[.,;:]+$/,'');if(raw==='T')return'tbsp';const x=raw.toLowerCase();for(const[r,u]of UA)if(r.test(x))return u||('~'+x.replace(/(ch|x)es$/,'$1').replace(/^leaves$/,'leaf').replace(/^loaves$/,'loaf').replace(/s$/,''));return null};
 
 // name | match | aisle | base | grams per cup | grams each | L = tracked as full/low/out
-const C=`water|^((\\S+ ){0,3}water|ice|ice cubes)$|bamboo skewer|aluminum foil|parchment|^jars|skip
+const C=`strawberry banana juice|v8.*(juice|strawberry)|strawberry banana juice|Refrigerated|ml
+soylent powder|soylent|Pantry|g|100
+water|^((\\S+ ){0,3}water|ice|ice cubes)$|bamboo skewer|aluminum foil|parchment|^jars|skip
 nonstick spray|cooking spray|non-?stick|pan spray|Oil & spices|ml|||L
 olive oil|olive oil|Oil & spices|ml|216||L
 sesame oil|sesame oil|Oil & spices|ml|218||L
@@ -179,6 +181,11 @@ lasagna noodles|lasagn(a|e)( |$)|Pantry|g||25
 spaghetti|spaghetti|angel hair|linguine|fettucc?ine|bucatini|Pantry|g|100
 pasta|pasta|penne|rigatoni|ziti|macaroni|rotini|farfalle|ditalini|elbow|shells|mafalda|campanelle|Pantry|g|100
 ramen noodles|ramen|noodles?|udon|Pantry|g|60|85
+orange juice|^(?!.*(fresh|squeez|zest)).*\\borange juice|Refrigerated|ml
+frozen mango|frozen mango|mango chunks|Frozen|g|165
+frozen strawberries|frozen strawberr|Frozen|g|150
+pretzels|pretzels?\\b|Snacks|g|40
+pickles|\\bpickles?\\b(?!.*(juice|brine|relish))|pickle (chips|spears)|Pantry|g|150
 lemon juice powder|lemon juice powder|Baking|g|144
 quinoa|quinoa|Pantry|g|170
 breadcrumbs|(bread ?|panko)(crumb|\\b.*crumb)|panko|Pantry|g|60

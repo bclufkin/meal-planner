@@ -1,6 +1,6 @@
-import*as F from'./food.js?v=5.2';
-import{router}from'./routes.js?v=5.2';
-const VER='5.2';
+import*as F from'./food.js?v=5.3';
+import{router}from'./routes.js?v=5.3';
+const VER='5.3';
 const API='https://odukdqyxjtccofbslypj.supabase.co',PK='sb_publishable_v6jzqMsOU4JArByNtqatug_VhTcI8Tk';
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#dlg');
 const ls={get(k){try{return localStorage.getItem('mp.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('mp.'+k,v)}catch{}}};
