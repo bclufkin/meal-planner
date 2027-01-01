@@ -1,5 +1,5 @@
 // Money saved: what was paid, against buying the same things on one trip to the cheapest single supermarket.
-import*as F from'./food.js?v=9.0';
+import*as F from'./food.js?v=9.1';
 // full-service supermarkets; warehouse clubs, discounters and big-box stores aren't the "otherwise" trip unless picked
 export const STD=['gi','ht','sw','we'];
 const r2=n=>Math.round(n*100)/100;

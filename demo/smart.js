@@ -1,5 +1,5 @@
 // Works things out so nobody has to type them in: diet, main ingredient, tools, shelf life, what's frozen, and when to defrost.
-import{info,needs,locFor}from'./food.js?v=9.0';
+import{info,needs,locFor}from'./food.js?v=9.1';
 const txt=r=>(r.ingredients||[]).join('\n').toLowerCase();
 const MEAT=/\b(beef|steak|chuck|brisket|sirloin|filet mignon|veal|lamb|pork|bacon|pancetta|prosciutto|ham|sausage|chorizo|pepperoni|salami|chicken|turkey|duck|meatballs?|lard|gelatine?|marshmallows?|fish|salmon|tuna|cod|tilapia|anchov(y|ies)|shrimp|prawns?|crab|lobster|scallops|clams?|mussels|oyster|worcestershire|ribs|wings|drumsticks?)\b/;
 const NOTMEAT=/(vegetarian|vegan|veggie|meatless|plant[- ]based|impossible|beyond)\s+\S+(\s\S+)?|graham|hamburger buns?|fish-free|oyster mushrooms?|steak seasoning|poultry seasoning|chicken-style|\bribs? (of )?celery|celery ribs?|rib celery|(cleaned|optional).*bacon bits/g;
@@ -37,6 +37,9 @@ const LIFE={'ground beef':2,'ground turkey':2,'ground chicken':2,'ground pork':2
 const plus=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},gap=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 export const FZ=new Set(['freezer','freezer2']),inFreezer=l=>FZ.has(l);
 export const useBy=r=>r.use_by_auto===false?r.use_by:inFreezer(r.loc)||r.level||(r.loc==='pantry'&&!LIFE[r.item])?null:r.leftover?r.use_by||plus(r.added_on,4):LIFE[r.item]&&r.added_on?plus(r.added_on,LIFE[r.item]):r.use_by;
+// how much it helps to use the rest of a package soon: fresh things most, things that keep hardly at all
+const STAPLE=new Set(['butter','eggs','garlic','onion','milk','margarine','all-purpose flour','granulated sugar','brown sugar','rice','honey']);
+export const spare=i=>STAPLE.has(i)?0:!LIFE[i]?.15:LIFE[i]<=4?.5:LIFE[i]<=14?1:LIFE[i]<=35?.4:.15;
 export const RAW=new Set(['ground beef','ground turkey','ground chicken','ground pork','italian sausage','chicken breast','chicken thighs','chicken wings','chicken drumsticks','whole chicken','turkey','pork','pork tenderloin','pork ribs','steak','beef chuck roast','shrimp']);
 export const cookDay=p=>p.make_on||p.day;
 // where a purchase goes: raw meat is frozen unless it'll be cooked within 2 days

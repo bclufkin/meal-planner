@@ -4,7 +4,7 @@ P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';O=P+'demo/';W=
 def names(s):
     s=s.replace('Brad','Alex').replace('brad','alex')
     return re.sub(r'(?<![A-Za-z])wes(?![A-Za-z])','sam',re.sub(r'\bWes\b','Sam',s))
-for f in ['app.js','food.js','nutr.js','photos.js','print.css','print.html','print.js','routes.js','shop.js','week.js','save.js','diet.js','smart.js','style.css','index.html']:open(O+f,'w').write(names(open(P+f).read()))
+for f in ['app.js','food.js','nutr.js','photos.js','print.css','print.html','print.js','routes.js','shop.js','week.js','save.js','mail.js','diet.js','smart.js','style.css','index.html']:open(O+f,'w').write(names(open(P+f).read()))
 shutil.copy(P+'icon.png',O+'icon.png')
 def ed(f,L):
     s=open(O+f).read()

@@ -14,6 +14,7 @@ const RPC={check_key:()=>true,adjust:b=>adjust(b.deltas),
   buy:b=>{let l=null;if(b.p_list!=null){l=D.list_items.find(x=>x.id===+b.p_list);if(!l)throw new Error('Already bought or removed');D.list_items=D.list_items.filter(x=>x!==l)}const n={id:id(),...b.p,applied:adjust(b.deltas),list_row:l,bought_at:now(),undone:false};D.purchases.unshift(n);return n.id},
   unbuy:b=>{const r=D.purchases.find(x=>x.id===+b.p_id);if(!r)return null;undo(r.applied);if(r.list_row)D.list_items.push({...r.list_row,id:id()});D.purchases=D.purchases.filter(x=>x!==r);return null},
   cook:b=>{const p=D.plan.find(x=>x.id===+b.p_id);if(!p||p.state!=='planned')throw new Error('Already marked as cooked');Object.assign(p,{used:adjust(b.deltas),state:'cooked',mult:b.p_mult,cooked_at:now()});return null},
+  email_status:()=>({connected:false}),email_connect:()=>{throw new Error('This part is turned off in the demo.')},
   uncook:b=>{const p=D.plan.find(x=>x.id===+b.p_id);if(p?.state==='cooked'){undo(p.used||[]);Object.assign(p,{state:'planned',cooked_at:null,used:[]})}return null}};
 const SORT={plan:(a,b)=>a.day<b.day?-1:a.day>b.day?1:a.id-b.id,recipes:(a,b)=>a.title<b.title?-1:1,inventory:(a,b)=>a.item<b.item?-1:1,stores:(a,b)=>a.sort-b.sort,purchases:(a,b)=>a.bought_at<b.bought_at?1:-1};
 export async function api(path,o={}){open();const u=new URL(path,'https://x'),t=u.pathname.split('/rest/v1/')[1]||'',b=o.body?JSON.parse(o.body):null,M=o.method||'GET';let r=null;
