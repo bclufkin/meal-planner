@@ -1,5 +1,5 @@
 # Turns an export of recipes, plan, inventory and tools into the public copy the demo uses.
-# usage: python3 tools/demo_snapshot.py export.json
+# usage: python3 tools/demo_snapshot.py export.json [more words to check for]
 # Left out on purpose: step-by-step text from other sites, ratings, household names, addresses and settings.
 import json,re,sys,os,datetime as dt
 d=json.load(open(sys.argv[1]));D=dt.date.fromisoformat
@@ -18,5 +18,5 @@ mo=max(wk,key=lambda w:len(wk[w]));off=lambda s:(D(s)-mo).days if s else None
 P=[dict(d=off(p['day']),slot=p['slot'],recipe_id=p['recipe_id'],leftover_of=p['leftover_of'],title=re.sub(r"^(Eating out|Friend's house|Takeout):.*",r'\1',p['title']),mult=p['mult'],who=nm(p['who']),mk=off(p['make_on'])) for p in wk[mo]]
 I=[dict(item=i['item'],qty=i['qty'],unit=i['unit'],level=i['level'],loc=i['loc'],leftover=i['leftover'],age=(dt.date.today()-D(i['added_on'])).days) for i in d['inventory'] or []]
 out=json.dumps(dict(recipes=R,plan=P,inventory=I,tools=d['tools']),ensure_ascii=False,separators=(',',':'))
-bad=[w for w in (r'\bBrad\b',r'\bWes\b','Lufkin','Keiser','Cheryl') if re.search(w,re.sub(r'Karen and Brad Emerson','',out))];print('names found:',bad)
+bad=[w for w in (r'\bBrad\b',r'\bWes\b',*sys.argv[2:]) if re.search(w,re.sub(r'Karen and Brad Emerson','',out))];print('names found:',bad)
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'demo-snapshot.json'),'w').write(out);print(len(R),'recipes,',sum(bool(r['steps']) for r in R),'with steps,',len(P),'meals,',len(out)//1000,'KB')
