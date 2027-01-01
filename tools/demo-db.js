@@ -3,7 +3,7 @@ import{make}from'./demo-data.js?v=8.0';
 const KEY='mpdemo.db',day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let D=null;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 // starts fresh on a new day, so the sample week is always current
-function open(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s&&s._day===day()&&s._v===2)D=s;else if(!D||D._day!==day()){D={...make(),_day:day(),_v:2,_id:5000};save()}return D}
+function open(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s&&s._day===day()&&s._v===3)D=s;else if(!D||D._day!==day()){D={...make(),_day:day(),_v:3,_id:5000};save()}return D}
 export function reset(){D=null;try{for(const k of Object.keys(localStorage))if(k.startsWith('mpdemo.'))localStorage.removeItem(k)}catch{}location.replace(location.pathname)}
 const DEF={plan:{state:'planned',mult:1,who:null,make_on:null,leftover_of:null,recipe_id:null,leftover_inv:null,cook:null,kcal:null,used:[]},recipes:{tags:[],kinds:[],steps:[],ingredients:[],archived:false,print:true,image:null,notes:null},inventory:{leftover:false,use_by:null,use_by_auto:true,loc:'pantry',level:null,qty:null,unit:null},list_items:{qty:null,unit:null,food:true},purchases:{undone:false}};
 const id=()=>++D._id,now=()=>new Date().toISOString(),num=x=>x==null?null:+x;
