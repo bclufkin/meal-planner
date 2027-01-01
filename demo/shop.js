@@ -1,5 +1,5 @@
 // The shopping list and where to buy it. The Shopping tab and the printout both use this, so they always agree.
-import*as F from'./food.js?v=8.0';import*as X from'./smart.js?v=8.0';import{roughRoute}from'./routes.js?v=8.0';
+import*as F from'./food.js?v=8.01';import*as X from'./smart.js?v=8.01';import{roughRoute}from'./routes.js?v=8.01';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 export const plus=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
 export const todayIs=()=>iso(new Date());
