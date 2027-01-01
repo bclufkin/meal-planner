@@ -1,5 +1,5 @@
 // What one person eats each day, compared with the targets they set. Everything here is an estimate from the recipes.
-import{nutrition}from'./nutr.js?v=9.6';import{inKind}from'./food.js?v=9.6';
+import{nutrition}from'./nutr.js?v=9.7';import{inKind}from'./food.js?v=9.7';
 export const KEYS=[['kcal','Calories',''],['p','Protein','g'],['c','Carbs','g'],['f','Fat','g'],['fb','Fiber','g'],['fv','Fruit and veg','cups']];
 const MEALS=['breakfast','lunch','dinner'],out=t=>/^(Eating out|Friend's house|Takeout)(:|$)/.test(t||'');
 // a typed-in number wins; otherwise the recipe's own or estimated values
