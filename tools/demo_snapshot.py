@@ -10,7 +10,7 @@ def note(n):
 R=[]
 for r in d['recipes']:
     img=r['image'] if (r['image'] or '').startswith('https://') else None
-    R.append(dict(id=r['id'],title=r['title'],url=r['url'],source=r['source'],kind=r['kind'],kinds=r['kinds'] or [],tags=r['tags'],servings=r['servings'],yield_text=r['yield_text'],minutes=r['minutes'],ingredients=r['ingredients'] or [],steps=[] if r['url'] or 'NYT' in (r['notes'] or '') else (r['steps'] or []),image=img,image_credit=r['image_credit'],notes=note(r['notes']),rating_alex=None,rating_sam=None,fav=False,cuisine=r.get('cuisine'),difficulty=r.get('difficulty'),archived=False,nutrition=r['nutrition'],tools=r['tools'],print=r['print']))
+    R.append(dict(id=r['id'],title=r['title'],url=r['url'],source=r['source'],kind=r['kind'],kinds=r['kinds'] or [],tags=r['tags'],servings=r['servings'],yield_text=r['yield_text'],minutes=r['minutes'],ingredients=r['ingredients'] or [],steps=[] if r['url'] or 'NYT' in (r['notes'] or '') else (r['steps'] or []),image=img,image_credit=r['image_credit'],notes=note(r['notes']),rating_alex=None,rating_sam=None,fav=False,cuisine=r.get('cuisine'),difficulty=r.get('difficulty'),role=r.get('role'),parts=r.get('parts'),archived=False,nutrition=r['nutrition'],tools=r['tools'],print=r['print']))
 # the busiest planned week, stored as days from its Monday
 wk={}
 for p in d['plan'] or []:x=D(p['day']);wk.setdefault(x-dt.timedelta(x.weekday()),[]).append(p)

@@ -1,11 +1,11 @@
 // The demo's stand-in for the server: everything lives in this browser and nothing is sent anywhere.
-import{make}from'./demo-data.js?v=9.2';
+import{make}from'./demo-data.js?v=9.3';
 const KEY='mpdemo.db',day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let D=null;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 // starts fresh on a new day, so the sample week is always current
-function open(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s&&s._day===day()&&s._v===7)D=s;else if(!D||D._day!==day()){D={...make(),_day:day(),_v:7,_id:5000};save()}return D}
+function open(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s&&s._day===day()&&s._v===8)D=s;else if(!D||D._day!==day()){D={...make(),_day:day(),_v:8,_id:5000};save()}return D}
 export function reset(){D=null;try{for(const k of Object.keys(localStorage))if(k.startsWith('mpdemo.'))localStorage.removeItem(k)}catch{}location.replace(location.pathname)}
-const DEF={plan:{state:'planned',mult:1,who:null,make_on:null,leftover_of:null,recipe_id:null,leftover_inv:null,cook:null,kcal:null,used:[]},recipes:{tags:[],kinds:[],steps:[],ingredients:[],archived:false,print:true,image:null,notes:null,fav:false,cuisine:null,difficulty:null},inventory:{leftover:false,use_by:null,use_by_auto:true,loc:'pantry',level:null,qty:null,unit:null},list_items:{qty:null,unit:null,food:true},purchases:{undone:false}};
+const DEF={plan:{state:'planned',mult:1,who:null,make_on:null,leftover_of:null,recipe_id:null,leftover_inv:null,cook:null,kcal:null,used:[],side_ok:false},recipes:{tags:[],kinds:[],steps:[],ingredients:[],archived:false,print:true,image:null,notes:null,fav:false,cuisine:null,difficulty:null,role:null,parts:null},inventory:{leftover:false,use_by:null,use_by_auto:true,loc:'pantry',level:null,qty:null,unit:null},list_items:{qty:null,unit:null,food:true},purchases:{undone:false}};
 const id=()=>++D._id,now=()=>new Date().toISOString(),num=x=>x==null?null:+x;
 function adjust(L){const o=[];for(const d of L||[]){if(d.id!=null){const r=D.inventory.find(x=>x.id===+d.id);if(!r)continue;if('level'in d){o.push({id:r.id,level:r.level});r.level=d.level}else{const q=Math.max(0,(+r.qty||0)+ +d.delta);o.push({id:r.id,delta:(+r.qty||0)-q});r.qty=q}r.updated_at=now()}
   else{const n={...DEF.inventory,id:id(),item:d.item,qty:num(d.qty),unit:d.unit??null,level:d.level??null,loc:d.loc||'pantry',use_by:d.use_by||null,leftover:!!d.leftover,added_on:day(),updated_at:now()};D.inventory.push(n);o.push({id:n.id,delta:-(n.qty||0),created:true})}}return o}
