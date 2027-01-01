@@ -32,7 +32,7 @@ t=re.sub(r"const get=async.*?;return r\.json\(\)\};","const get=t=>api('/rest/v1
 open(O+'print.js','w').write(t)
 bar='<div id="demo-bar"><span><b>Demo.</b> The people and prices are made up. Anything you change stays on this device.</span><button id="demo-reset">Start over</button></div>'
 ed('index.html',[('<body data-tab="week"><header','<body data-tab="week">'+bar+'<header'),('<title>Meal Planner</title>','<title>Meal Planner demo</title><meta property="og:title" content="Meal Planner demo"><meta property="og:description" content="Plan meals, build the shopping list and compare stores. Sample data, safe to click around in.">')])
-open(O+'style.css','a').write('\n#demo-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--sunt);color:var(--sun);font-size:14px;padding:8px 16px}@media(min-width:1000px){#demo-bar{padding:10px 36px}}#demo-bar button{flex:none;min-height:38px;padding:6px 12px;border-radius:9px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:600}\n')
+open(O+'style.css','a').write('\n#demo-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--sunt);color:var(--sun);font-size:14px;padding:8px 16px;margin-top:env(safe-area-inset-top)}#demo-bar+#hdr{padding-top:6px}@media(min-width:1000px){#demo-bar{padding:10px 36px;margin-top:0}#demo-bar+#hdr{padding-top:24px}}#demo-bar button{flex:none;min-height:38px;padding:6px 12px;border-radius:9px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:600}\n')
 d=open(W+'demo-data.js').read()
 d=d.replace('const X={};','const X='+open(W+'demo-snapshot.json').read()+';',1)
 open(O+'demo-data.js','w').write(d);shutil.copy(W+'demo-db.js',O+'demo-db.js')
