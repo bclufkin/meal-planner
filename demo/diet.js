@@ -1,6 +1,8 @@
 // What one person eats each day, compared with the targets they set. Everything here is an estimate from the recipes.
-import{nutrition}from'./nutr.js?v=9.7';import{inKind}from'./food.js?v=9.7';
+import{nutrition}from'./nutr.js?v=9.8';import{inKind}from'./food.js?v=9.8';
 export const KEYS=[['kcal','Calories',''],['p','Protein','g'],['c','Carbs','g'],['f','Fat','g'],['fb','Fiber','g'],['fv','Fruit and veg','cups']];
+// what everyone starts with: the Daily Values on US nutrition labels, plus the USDA's 2 cups of fruit and 2.5 of vegetables, all for 2,000 calories
+export const STD={kcal:2000,p:50,c:275,f:78,fb:28,fv:4.5};
 const MEALS=['breakfast','lunch','dinner'],out=t=>/^(Eating out|Friend's house|Takeout)(:|$)/.test(t||'');
 // a typed-in number wins; otherwise the recipe's own or estimated values
 export const entry=(p,RM)=>p.kcal!=null?{kcal:+p.kcal,typed:true}:nutrition(RM.get(p.recipe_id||p.leftover_of));

@@ -1,5 +1,5 @@
 // The weekly plan as a printable book: cover with the week, defrosting and prep; shopping list; then one page per meal.
-import*as F from'./food.js?v=9.7';import{nutrition}from'./nutr.js?v=9.7';import*as X from'./smart.js?v=9.7';import{shopPlan,rangeTo,aisle,ORDER}from'./shop.js?v=9.7';import{roughRoute}from'./routes.js?v=9.7';import{entry}from'./diet.js?v=9.7';import{timeline,leftovers,span}from'./book.js?v=9.7';import{cost}from'./units.js?v=9.7';
+import*as F from'./food.js?v=9.8';import{nutrition}from'./nutr.js?v=9.8';import*as X from'./smart.js?v=9.8';import{shopPlan,rangeTo,aisle,ORDER}from'./shop.js?v=9.8';import{roughRoute}from'./routes.js?v=9.8';import{entry}from'./diet.js?v=9.8';import{timeline,leftovers,span}from'./book.js?v=9.8';import{cost}from'./units.js?v=9.8';
 const API='https://odukdqyxjtccofbslypj.supabase.co',PK='sb_publishable_v6jzqMsOU4JArByNtqatug_VhTcI8Tk';
 const key=(/k=([\w-]+)/.exec(location.hash)||[])[1]||localStorage.getItem('mp.key')||'',q=new URLSearchParams(location.search);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
