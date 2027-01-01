@@ -1,5 +1,5 @@
 // What goes with what: which parts of a meal a dish covers, how flavors and cuisines get along, and which sides suit which mains.
-import*as F from'./food.js?v=9.3';import*as X from'./smart.js?v=9.3';import{cover}from'./week.js?v=9.3';
+import*as F from'./food.js?v=9.4';import*as X from'./smart.js?v=9.4';import{cover}from'./week.js?v=9.4';
 export const ROLE={main:'Main dish',side:'Side dish',full:'Complete meal'},PART={protein:'protein',starch:'starch',veg:'vegetable'};
 const memo=(r,k,f)=>{if(!(k in r))Object.defineProperty(r,k,{value:f(),configurable:true});return r[k]};
 const T=r=>memo(r,'_pt',()=>String(r.title||'').toLowerCase()),txt=r=>memo(r,'_px',()=>(T(r)+'\n'+(r.ingredients||[]).join('\n')).toLowerCase().replace(/(onion|garlic|chili|mustard) powder/g,'$1').replace(/(chicken|beef|vegetable) (broth|stock|bouillon)/g,''));
@@ -36,7 +36,7 @@ function match(m,s){const st=style(m),c=CLASSIC[st][cls(s)]??0,A=flavors(m),B=fl
   const fl=Math.max(-3,Math.min(2.5,f/Math.sqrt(Math.max(1,A.length*B.length))*1.1)),cm=X.cuisineOf(m),cs=X.cuisineOf(s),cu=ASIA.has(cm)!==ASIA.has(cs)&&(ASIA.has(cs)||cls(s)!=='rice'&&cls(s)!=='broccoli'&&cls(s)!=='greenbean')?-1.2:cm===cs&&cm!=='american'?1:0;
   const same=[...veg(s)].filter(v=>veg(m).has(v)),sh=base(s).filter(i=>base(m).includes(i)).slice(0,2),ri=rich(m)>1&&rich(s)>1?-1.5:rich(m)>1&&!rich(s)?.8:rich(m)===0&&rich(s)?.3:0;
   // some overlap in ingredients helps with shopping, but not the same vegetable twice
-  const vy=same.some(v=>T(s).includes(v.split(' ')[0]))?-3.5:0;
+  const vy=same.some(v=>T(s).includes(v.split(' ')[0]))?same.includes('rice')?-9:-3.5:0;
   if(c>=3)why.push(st!=='saucy'?'Usual with '+WITH[st]:partsOf(s).includes('starch')?'Soaks up the sauce':'');if(best)why.push(F.pretty(NAME[best.b]||best.b)+' and '+(NAME[best.a]||best.a)+' work together');if(ri>.5&&why.length<2)why.push('Something lighter next to a rich dish');if(sh.length&&!vy)why.push('Shares '+sh.join(' and '));
   return{s:c+fl+cu+ri+vy+Math.min(.8,sh.length*.4),c,why:why.filter(Boolean)}}
 const rate=r=>{const L=[r.rating_alex,r.rating_sam].filter(Boolean).map(Number);return(r.fav?.6:0)+(L.length?(L.reduce((a,b)=>a+b)/L.length-3)*.5-(Math.min(...L)<2.5?3:0):0)};
@@ -49,7 +49,7 @@ function score(m,s,o){const x=match(m,s),st=style(m);let n=x.s+rate(s),day=o.day
   for(const p of o.plan||[]){if(!p.recipe_id||!day)continue;const g=gap(p.day,day);if(p.recipe_id===s.id)n-=g<=10?3*(1-g/14):g<=21?.6:0;else if(g<=3&&g>0){const q=o.RM?.get(p.recipe_id);if(q&&isSide(q)&&cls(q)===cls(s))n-=1}}
   const old=(o.plan||[]).filter(p=>p.recipe_id===m.id&&p.day!==day);if(old.some(p=>o.plan.some(q=>q.recipe_id===s.id&&q.day===p.day&&q.slot===p.slot)))n-=1.5;
   if(o.stock?.length){const c=cover(o.stock,s,day||'2000-01-01');n+=1.4*c.f;if(c.have.length&&!c.need.length)why.unshift('You have everything for it');else if(c.soon.length)why.unshift('Uses up the '+c.soon[0].item)}
-  n+=hash((o.seed||'')+m.id+'|'+s.id)*3;return{r:s,s:n,fit:x.s,why:why.slice(0,2).join(' · ')}}
+  n+=hash((o.seed||'')+m.id+'|'+s.id)*3-(o.recent?.get(o.flip?m.id:s.id)||0);return{r:s,s:n,fit:x.s,why:why.slice(0,2).join(' · ')}}
 const usable=(r,o)=>!r.archived&&r.parsed?.length&&!o.skip?.has(r.id);
 // the best sides for a main, per part of the meal it's missing
 export function sides(m,o){const also=o.also||[],L=o.recipes.filter(r=>isSide(r)&&r.id!==m.id&&!also.some(a=>a.id===r.id)&&usable(r,o)).map(s=>({...score(m,s,o),parts:partsOf(s).filter(p=>p!=='protein')})).filter(x=>x.fit>-.5).sort((a,b)=>b.s-a.s);
@@ -58,7 +58,7 @@ export function sides(m,o){const also=o.also||[],L=o.recipes.filter(r=>isSide(r)
 // the one or two to put on the table
 export function pick(m,o){const S=sides(m,o),out=[];for(const p of S.need){if(out.some(x=>x.parts.includes(p)))continue;const x=S[p].filter(y=>!out.length||!out[0].parts.some(z=>y.parts.includes(z))&&(y.s-(rich(y.r)>1&&rich(out[0].r)>1?2:0)>-1)).sort((a,b)=>(b.s-(out[0]&&rich(b.r)>1&&rich(out[0].r)>1?2:0))-(a.s-(out[0]&&rich(a.r)>1&&rich(out[0].r)>1?2:0)))[0];if(x)out.push(x)}return out}
 // and the other way round: mains a side suits, a few different kinds
-export function mains(s,o,n=5){const k=new Map(),R=[];for(const x of o.recipes.filter(r=>roleOf(r)==='main'&&r.id!==s.id&&!r.archived&&partsOf(s).some(p=>needs(r).includes(p))&&!/dry-brine/i.test(r.title)).map(m=>({...score(m,s,o),r:m})).filter(x=>x.fit>1).sort((a,b)=>b.s-a.s)){const t=X.mainOf(x.r);if((k.get(t)||0)>=2)continue;k.set(t,(k.get(t)||0)+1);R.push(x);if(R.length>=n)break}return R}
+export function mains(s,o,n=5){const k=new Map(),R=[];for(const x of o.recipes.filter(r=>roleOf(r)==='main'&&r.id!==s.id&&!r.archived&&partsOf(s).some(p=>needs(r).includes(p))&&!/dry-brine/i.test(r.title)).map(m=>({...score(m,s,{...o,flip:1}),r:m})).filter(x=>x.fit>1).sort((a,b)=>b.s-a.s)){const t=X.mainOf(x.r);if((k.get(t)||0)>=2)continue;k.set(t,(k.get(t)||0)+1);R.push(x);if(R.length>=n)break}return R}
 // sides for a list of dinners: [{k,d,slot,m,also}]. pins, bans and drops work on "key|side|part"
 export function weekSides(L,o){const out=[],plan=[...o.plan,...L.filter(x=>x.fresh).map(x=>({day:x.d,slot:x.slot,recipe_id:x.m.id}))];for(const x of L){const ex=[...(x.also||[])];
     for(const p of needs(x.m,ex)){const k=x.k+'|side|'+p;if(o.drops?.has(k)||ex.some(r=>partsOf(r).includes(p)))continue;const q={...o,plan,day:x.d,also:ex,skip:o.bans?.get(k)},pin=o.pins?.get(k);let b=pin&&o.RM.get(pin);b=b?{...score(x.m,b,q),parts:partsOf(b)}:pick(x.m,q).find(y=>y.parts.includes(p));if(!b)continue;ex.push(b.r);plan.push({day:x.d,slot:x.slot,recipe_id:b.r.id});out.push({k,d:x.d,slot:x.slot,r:b.r,side:true,of:x.m,why:b.why})}}return out}

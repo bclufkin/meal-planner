@@ -1,5 +1,5 @@
 // Works things out so nobody has to type them in: diet, main ingredient, tools, shelf life, what's frozen, and when to defrost.
-import{info,needs,locFor}from'./food.js?v=9.3';
+import{info,needs,locFor}from'./food.js?v=9.4';
 const txt=r=>(r.ingredients||[]).join('\n').toLowerCase();
 const MEAT=/\b(beef|steak|chuck|brisket|sirloin|filet mignon|veal|lamb|pork|bacon|pancetta|prosciutto|ham|sausage|chorizo|pepperoni|salami|chicken|turkey|duck|meatballs?|lard|gelatine?|marshmallows?|fish|salmon|tuna|cod|tilapia|anchov(y|ies)|shrimp|prawns?|crab|lobster|scallops|clams?|mussels|oyster|worcestershire|ribs|wings|drumsticks?)\b/;
 const NOTMEAT=/(vegetarian|vegan|veggie|meatless|plant[- ]based|impossible|beyond)\s+\S+(\s\S+)?|graham|hamburger buns?|fish-free|oyster mushrooms?|steak seasoning|poultry seasoning|chicken-style|\bribs? (of )?celery|celery ribs?|rib celery|(cleaned|optional).*bacon bits/g;
