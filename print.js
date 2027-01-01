@@ -1,5 +1,5 @@
 // The weekly plan as a printable book: cover with the week, defrosting and prep; shopping list; then one page per meal.
-import*as F from'./food.js?v=7.4';import{nutrition}from'./nutr.js?v=7.4';import*as X from'./smart.js?v=7.4';
+import*as F from'./food.js?v=7.5';import{nutrition}from'./nutr.js?v=7.5';import*as X from'./smart.js?v=7.5';
 const API='https://odukdqyxjtccofbslypj.supabase.co',PK='sb_publishable_v6jzqMsOU4JArByNtqatug_VhTcI8Tk';
 const key=(/k=([\w-]+)/.exec(location.hash)||[])[1]||localStorage.getItem('mp.key')||'',q=new URLSearchParams(location.search);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
