@@ -1,9 +1,9 @@
-import*as F from'./food.js?v=8.2';
-import{roughRoute,realRoute,miles}from'./routes.js?v=8.2';import{shopPlan,rangeTo,stale,aisle,ORDER}from'./shop.js?v=8.2';import*as DI from'./diet.js?v=8.2';
-import*as X from'./smart.js?v=8.2';
-import{nutrition}from'./nutr.js?v=8.2';
-import{findPhotos,bestPhoto,photoWords}from'./photos.js?v=8.2';
-const VER='8.2';
+import*as F from'./food.js?v=8.3';
+import{roughRoute,realRoute,miles}from'./routes.js?v=8.3';import{shopPlan,rangeTo,stale,aisle,ORDER}from'./shop.js?v=8.3';import*as DI from'./diet.js?v=8.3';
+import*as X from'./smart.js?v=8.3';
+import{nutrition}from'./nutr.js?v=8.3';
+import{findPhotos,bestPhoto,photoWords}from'./photos.js?v=8.3';
+const VER='8.3';
 const API='https://odukdqyxjtccofbslypj.supabase.co',PK='sb_publishable_v6jzqMsOU4JArByNtqatug_VhTcI8Tk';
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#dlg');
 const ls={get(k){try{return localStorage.getItem('mp.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('mp.'+k,v)}catch{}}};
