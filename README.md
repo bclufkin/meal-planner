@@ -8,3 +8,7 @@ No household data is in this repository. The publishable key in `app.js` is mean
 - `app.js` is the interface
 - `smart.js` works out diets, tools, shelf life and defrosting; `routes.js` plans the drive
 - `print.html` is the printable weekly plan; `mac/` holds the optional helper that prints it on a schedule
+
+## Demo
+
+`demo/` is generated from the main app with sample data. After any change to the app, run `python3 tools/build_demo.py` and commit both. Do not edit files in `demo/` by hand.
