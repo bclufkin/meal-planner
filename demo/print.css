@@ -32,3 +32,8 @@ article+article{border-top:1px solid #cfc5b4;margin-top:.9em;padding-top:.9em}
 @media screen{.tools{margin-top:env(safe-area-inset-top)}}
 .lt{font-size:.98em}.lt th{background:#2e6b4a;color:#fff;padding:.3em .55em}.lt td{padding:.38em .55em;border-bottom:1px solid #ddd4c5;vertical-align:top}.lt .bad{color:#9c2f1d}.lt .nop{color:#6b5d50}
 .tl2{background:#faf7f0;border-radius:.5em;padding:.6em .8em;margin-bottom:.9em}.tl2 h4{font-size:1.1em;color:var(--c);margin-bottom:.35em}.tl2 p{font-size:.94em;margin-top:.35em}.tr{display:grid;grid-template-columns:36% 1fr 24%;gap:.8em;align-items:center;padding:.16em 0}.tn{font-weight:600;line-height:1.2}.tb{display:flex;justify-content:flex-end;border-right:2px solid #2e2720;height:1.1em;align-items:center}.tb i{display:block;height:.75em;background:var(--c);border-radius:.25em 0 0 .25em}.tw span{color:#5d5249;margin-left:.5em;font-size:.92em}
+
+.thumbs span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.thumbs.r3>div>div{height:4.6em}.thumbs.r4>div>div{height:3.5em}.thumbs.r3 span,.thumbs.r4 span{-webkit-line-clamp:2}
+.tools .bk{background:none;color:#fff;border:1px solid #ffffff80}
+/* the page is laid out 880 wide, so on a phone the bar has to be drawn about twice as big to be readable and tappable */
+@media screen and (max-device-width:600px){.tools{font-size:30px;padding:22px 28px;gap:22px;flex-wrap:wrap}.tools button{font-size:35px;border-radius:18px;padding:20px 32px}.tools #note{flex:1 0 100%}}

@@ -1,5 +1,5 @@
 // The weekly plan as a printable book: cover with the week, defrosting and prep; shopping list; then one page per meal.
-import*as F from'./food.js?v=9.8';import{nutrition}from'./nutr.js?v=9.8';import*as X from'./smart.js?v=9.8';import{shopPlan,rangeTo,aisle,ORDER}from'./shop.js?v=9.8';import{roughRoute}from'./routes.js?v=9.8';import{entry}from'./diet.js?v=9.8';import{timeline,leftovers,span}from'./book.js?v=9.8';import{cost}from'./units.js?v=9.8';
+import*as F from'./food.js?v=9.9';import{nutrition}from'./nutr.js?v=9.9';import*as X from'./smart.js?v=9.9';import{shopPlan,rangeTo,aisle,ORDER}from'./shop.js?v=9.9';import{roughRoute}from'./routes.js?v=9.9';import{entry}from'./diet.js?v=9.9';import{timeline,leftovers,span}from'./book.js?v=9.9';import{cost}from'./units.js?v=9.9';
 const API='https://odukdqyxjtccofbslypj.supabase.co',PK='sb_publishable_v6jzqMsOU4JArByNtqatug_VhTcI8Tk';
 const key=(/k=([\w-]+)/.exec(location.hash)||[])[1]||localStorage.getItem('mp.key')||'',q=new URLSearchParams(location.search);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -20,6 +20,8 @@ const metric=(q,u)=>u==='g'?(q>=1000?(q/1000).toFixed(q%1000?2:0).replace(/0$/,'
 export function amounts(raw,l,m){const x=LEAD.exec(raw.replace(/⁄/g,'/')),met=l.qty!=null?metric(l.qty*m,l.unit):'';if(!x)return['',met&&l.qty?met:'',raw];let rest=raw.replace(/⁄/g,'/').slice(x[0].length).replace(/^\(\s*[^()]*\d\s*(g|grams?|ml|kg)\b[^()]*\)\s*/i,'').replace(/^\/\s*\d+\s*(g|ml)\b\s*/i,'').replace(/^of\s+/i,'');let u=x[3]||'';if(u.length>2&&!x[2]&&num(x[1])*m<=1)u=u.replace(/s(\.?)$/i,'$1');let us=nice(num(x[1])*m)+(x[2]?'-'+nice(num(x[2])*m):'')+(u?' '+u.toLowerCase():'');
   if(/^(g|grams?|kg|ml|milliliters?|l|liters?)$/i.test(u))us=l.qty!=null?F.fmt(l.qty*m,l.unit):us;return[us,met,rest||raw]}
 
+// closes this tab if the app opened it; where it took over the app's own window (iPhone Home Screen), goes back to the app
+document.getElementById('back').onclick=()=>{const w=q.get('w');try{if(/^\d{4}-\d\d-\d\d$/.test(w||''))localStorage.setItem('mp.backwk',w)}catch{}window.close();setTimeout(()=>{location.href='./'+(key&&key!=='demo'?'#k='+key:'')},200)};
 async function build(){const[R,plan,inv,list,settings,stores,prices]=await Promise.all([get('recipes','&archived=is.false'),get('plan',`&day=gte.${plus(today,-14)}&order=day,id`),get('inventory'),get('list_items','&order=id'),get('settings'),get('stores','&order=sort'),get('prices','&order=id')]);
   const RM=new Map(R.map(r=>(r.parsed=(r.ingredients||[]).map(F.parseLine),[r.id,r])));
   const W=q.get('w')&&/^\d{4}-\d\d-\d\d$/.test(q.get('w'))?q.get('w'):monday(plus(today,1)),E=plus(W,6),days=[...Array(7)].map((_,i)=>plus(W,i)),P=plan.filter(p=>p.day>=W&&p.day<=E);
@@ -38,8 +40,8 @@ async function build(){const[R,plan,inv,list,settings,stores,prices]=await Promi
   const ph=ordered.filter(c=>pic(c.r.image)),rows=SO.filter(k=>k!=='baking'||P.some(p=>p.slot==='baking'));
   const sum=(d,w)=>P.filter(p=>p.day===d&&(!p.who||p.who===w)).map(p=>entry(p,RM)).filter(Boolean).reduce((a,n)=>[a[0]+n.kcal,a[1]+(+n.p||0),a[2]+(+n.c||0),a[3]+(+n.f||0)],[0,0,0,0]).map(Math.round),tx=(w,a)=>a[0]?`<div>${w?w+' ':''}<b>${a[0].toLocaleString('en-US')}</b> cal<br>P ${a[1]} C ${a[2]} F ${a[3]}</div>`:'';
   const cals=d=>{const a=sum(d,'Brad'),b=sum(d,'Wes');return(a.join()===b.join()?tx('Each',a):tx('Brad',a)+tx('Wes',b))+(P.some(p=>p.day===d&&away(p.title)&&p.kcal==null)?'<div>plus the meal out</div>':'')};
-  const pc=ph.length<=7?ph.length:Math.ceil(ph.length/2);
-  let h=`<section class="cover" data-min=".6"><div class="fit"><div class="top"><h1>Weekly Meal Plan</h1><div class="sub">${fm(W,{weekday:'long',month:'long',day:'numeric'})} to ${fm(E,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div></div>${ph.length?`<div class="thumbs" style="--n:${pc}">${ph.map(c=>`<div><div style="background-image:url('${pic(c.r.image)}');--c:${c.c}"><b>${c.n}</b></div><span>${esc(short(c.r.title))}</span></div>`).join('')}</div>`:''}
+  const pc=ph.length<=7?ph.length:Math.min(8,Math.ceil(ph.length/2)),pr=Math.ceil(ph.length/pc)||1;
+  let h=`<section class="cover" data-min=".6"><div class="fit"><div class="top"><h1>Weekly Meal Plan</h1><div class="sub">${fm(W,{weekday:'long',month:'long',day:'numeric'})} to ${fm(E,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div></div>${ph.length?`<div class="thumbs r${Math.min(4,pr)}" style="--n:${pc}">${ph.map(c=>`<div><div style="background-image:url('${pic(c.r.image)}');--c:${c.c}"><b>${c.n}</b></div><span>${esc(short(c.r.title))}</span></div>`).join('')}</div>`:''}
    <table class="wk"><tr><th></th>${days.map(d=>`<th>${fm(d,{weekday:'short'})} ${D(d).getDate()}</th>`).join('')}</tr>${rows.map(k=>`<tr><td>${SLOT[k]}</td>${days.map(d=>cell(d,k)).join('')}</tr>`).join('')}<tr class="cal"><td>Day total</td>${days.map(d=>`<td>${cals(d)}</td>`).join('')}</tr></table><p class="kick">Numbers match the recipe pages. Blue is only for Brad, berry is only for Wes, yellow means nobody's cooking. Calories and grams of protein, carbs and fat are estimates for one serving each.</p>`;
   // defrost and prep, on the cover
   const T=X.defrosts(plan.filter(p=>p.day<=E),RM,inv,today<W?today:W,21).filter(e=>e.day<=plus(E,1)),J=new Map(),add=(d,t)=>(J.get(d)||J.set(d,[]).get(d)).push(t);
@@ -83,6 +85,8 @@ const short=t=>t.replace(/\(.*?\)/g,'').replace(/ (Lunches|Boxes)$/,'').trim();
 function fit(){for(const s of document.querySelectorAll('section')){const f=s.querySelector('.fit');if(!f)continue;const H=s.clientHeight-parseFloat(getComputedStyle(s).paddingTop)*2,lo=+s.dataset.min||.5;
   const ok=k=>{s.style.setProperty('--k',k);for(const r of s.querySelectorAll('.stats')){r.style.fontSize='';let z=1;while(r.scrollWidth>r.clientWidth+1&&z>.55){z-=.03;r.style.fontSize=z+'em'}}return f.scrollHeight<=H&&f.scrollWidth<=f.clientWidth+1};
   let k=s.classList.contains('one')?1.22:1.12;while(!ok(k)&&k>lo)k=+(k-.02).toFixed(2);s.dataset.k=k;
+  // a very full week: the photos go before the text gets too small to read
+  const th=s.querySelector('.thumbs');if(th&&k<.8){th.remove();return fit()}
   // if a big meal would print too small to read, give each recipe its own sheet instead
   const A=[...s.querySelectorAll('article')];if(A.length>1&&k<.66){for(const a of A.slice(1).reverse()){const t=s.cloneNode(true);t.querySelectorAll('article').forEach(x=>x.remove());t.querySelector('.fit').append(a);t.className='meal one';s.after(t)}s.className='meal one';return fit()}}}
 async function show(){document.getElementById('book').innerHTML=await build();await document.fonts.ready;await Promise.all(['600 12px Lora','700 12px Lora','400 12px "Source Sans 3"','600 12px "Source Sans 3"','700 12px "Source Sans 3"'].map(f=>document.fonts.load(f).catch(()=>{})));fit();

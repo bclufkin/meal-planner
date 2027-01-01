@@ -1,10 +1,10 @@
-import*as F from'./food.js?v=9.8';
-import{roughRoute,realRoute,miles}from'./routes.js?v=9.8';import{shopPlan,rangeTo,stale,aisle,ORDER}from'./shop.js?v=9.8';import*as DI from'./diet.js?v=9.8';
-import*as X from'./smart.js?v=9.8';import{buildWeek,pantry}from'./week.js?v=9.8';import*as SV from'./save.js?v=9.8';import{buildMail,PARTS}from'./mail.js?v=9.8';import*as Un from'./units.js?v=9.8';import*as Pa from'./pair.js?v=9.8';
-import{nutrition}from'./nutr.js?v=9.8';
-import{findPhotos,bestPhoto,photoWords}from'./photos.js?v=9.8';
-const VER='9.8';
-import{api,reset}from'./demo-db.js?v=9.8';const API='';const OFF=()=>{throw new Error('This part is turned off in the demo.')};
+import*as F from'./food.js?v=9.9';
+import{roughRoute,realRoute,miles}from'./routes.js?v=9.9';import{shopPlan,rangeTo,stale,aisle,ORDER}from'./shop.js?v=9.9';import*as DI from'./diet.js?v=9.9';
+import*as X from'./smart.js?v=9.9';import{buildWeek,pantry}from'./week.js?v=9.9';import*as SV from'./save.js?v=9.9';import{buildMail,PARTS}from'./mail.js?v=9.9';import*as Un from'./units.js?v=9.9';import*as Pa from'./pair.js?v=9.9';
+import{nutrition}from'./nutr.js?v=9.9';
+import{findPhotos,bestPhoto,photoWords}from'./photos.js?v=9.9';
+const VER='9.9';
+import{api,reset}from'./demo-db.js?v=9.9';const API='';const OFF=()=>{throw new Error('This part is turned off in the demo.')};
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#dlg');
 const ls={get(k){try{return localStorage.getItem('mpdemo.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('mpdemo.'+k,v)}catch{}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -114,7 +114,7 @@ function addSheet(d,slot='dinner',q='',who=''){V.pick={d,slot,who};const left=S.
 function pickRes(q){const el=$('#pres');if(!el)return;const s=q.trim().toLowerCase(),k={dinner:['dinner','side'],baking:['baking','dessert'],breakfast:['breakfast'],lunch:['lunch','side'],snack:['snack','drink']}[V.pick.slot];const qk=S.recipes.filter(r=>r.kind==='quick'&&(!s||r.title.toLowerCase().includes(s))).sort((a,b)=>b.tags.includes(V.pick.slot)-a.tags.includes(V.pick.slot)||(a.title<b.title?-1:1));
  const L=S.recipes.filter(r=>r.kind!=='quick'&&(s?r.title.toLowerCase().includes(s):k.some(x=>F.inKind(r,x)))).sort((a,b)=>(b.kind===V.pick.slot)-(a.kind===V.pick.slot)||!!b.fav-!!a.fav).slice(0,90);const qb=qk.length?`<div><h3 style="margin:4px 0 8px">Quick foods</h3><div class="qf">${qk.map(r=>`<button class="chip" data-a="pickrec" data-id="${r.id}">${esc(r.title)}</button>`).join('')}</div></div>`:'',rb=L.length?`<h3 style="margin-top:12px">Recipes</h3>${L.map(r=>recRow(r,'pickrec')).join('')}`:'';
  el.innerHTML=`${s?`<button class="btn q full" data-a="picktext">Add "${esc(q.trim())}" without a recipe</button>`:''}${V.pick.slot==='dinner'||V.pick.slot==='baking'?rb+qb:qb+rb}`}
-const heart=(r,cls='')=>`<button class="hrt ${cls}${r.fav?' on':''}" data-a="fav" data-id="${r.id}" aria-pressed="${!!r.fav}" aria-label="${r.fav?'Remove':'Add'} ${esc(r.title)} ${r.fav?'from':'to'} favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16 3 12.8 3 9.8 3 6.5 5.1 4.5 7.6 4.5c1.8 0 3.4 1 4.4 2.6 1-1.6 2.6-2.6 4.4-2.6 2.5 0 4.6 2 4.6 4.7 0 3.6-3 6.8-9 11.3z"/></svg>${cls?`<span>${r.fav?'Favorite':'Add to favorites'}</span>`:''}</button>`;
+const heart=(r,cls='')=>`<button class="hrt ${cls}${r.fav?' on':''}" data-a="fav" data-id="${r.id}" aria-pressed="${!!r.fav}" aria-label="${r.fav?'Remove':'Add'} ${esc(r.title)} ${r.fav?'from':'to'} favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16 3 12.8 3 9.9 3 6.5 5.1 4.5 7.6 4.5c1.8 0 3.4 1 4.4 2.6 1-1.6 2.6-2.6 4.4-2.6 2.5 0 4.6 2 4.6 4.7 0 3.6-3 6.8-9 11.3z"/></svg>${cls?`<span>${r.fav?'Favorite':'Add to favorites'}</span>`:''}</button>`;
 const recRow=(r,a)=>`<button class="rec" data-a="${a}" data-id="${r.id}">${thumb(r)}<span><b>${esc(r.title)}${r.fav&&a!=='rec'?' <i class="fh" title="Favorite">♥</i>':''}</b><span class="m">${[r.minutes?(r.minutes>=90?Math.round(r.minutes/30)/2+' hr':r.minutes+' min'):'',X.LEVEL[X.levelOf(r)]||'',r.servings?'makes '+(+r.servings):'',(n=>n?cal(n):'')(nutrition(r))].filter(Boolean).map(esc).join(' · ')}</span><span class="tg">${(a=>a?`<span class="tag st">★ ${a.toFixed(1).replace('.0','')}</span>`:'')(avg(r))}${(d=>d?`<span class="tag gr">${d}</span>`:'')(X.diet(r))}${(k=>k==='side'?'<span class="tag">Side</span>':k==='full'?'<span class="tag">Sides included</span>':'')(Pa.roleOf(r))}${r.ingredients.length?'':'<span class="tag w">link only</span>'}${r._need?`<span class="tag">${r._need.length?'need '+esc(r._need.join(', ')):'have it all'}</span>`:''}</span></span></button>`;
 const avg=r=>{const L=[r.rating_alex,r.rating_sam].filter(Boolean);return L.length?L.reduce((a,b)=>a+b)/L.length:0};
 // ideas for what to put next to a planned dinner
@@ -474,7 +474,7 @@ async function takeIncoming(){if(!incoming||!key)return;let last=null,done=0,bad
   const y=await run(()=>old?db.set('recipes',old.id,b).then(()=>[{id:old.id}]):db.add('recipes',{...b,title:clean(d.title)||'New recipe',kind:F.guessKind(clean(d.title),ing),kinds:F.guessKinds(clean(d.title),ing)}),['recipes'],old?'Filled in '+old.title:'Added to your meals');if(y){last=y[0].id;done++}else bad++}catch{bad++}
  if(last){V.tab='meals';draw();if(all.length===1)recSheet(RM.get(last));else toast(`${done} recipes saved${bad?`, ${bad} could not be read`:''}`)}else toast('That page\'s recipe could not be read.')}
 // start on the next planned week when this one is empty
-function pickWeek(){const w=V.week,has=a=>S.plan.some(p=>p.day>=a&&p.day<=plus(a,6)&&p.state==='planned'&&p.day>=today());if(!has(w)&&has(plus(w,7)))V.week=plus(w,7)}
+function pickWeek(){const bw=ls.get('backwk');if(bw){ls.set('backwk','');V.week=bw;return}const w=V.week,has=a=>S.plan.some(p=>p.day>=a&&p.day<=plus(a,6)&&p.state==='planned'&&p.day>=today());if(!has(w)&&has(plus(w,7)))V.week=plus(w,7)}
 // the installed app has to open with the household key, so the manifest is made here
 function manifest(){const b=location.origin+location.pathname.replace(/[^/]*$/,'');const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:'Meal Planner',short_name:'Meals',display:'standalone',id:b,scope:b,start_url:b+'#k='+key,background_color:'#f3f0e9',theme_color:'#a93a2a',icons:[{src:b+'icon.png',sizes:'180x180',type:'image/png'}]}));document.head.append(l)}
 async function boot(){if(!key){const k=await kc.get();if(k){}}if(!key)return gate();try{const c=ls.get('cache');if(c){S={...S,...JSON.parse(c)};prep();pickWeek();draw()}}catch{}
