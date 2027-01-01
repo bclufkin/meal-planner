@@ -1,10 +1,10 @@
-import*as F from'./food.js?v=8.5';
-import{roughRoute,realRoute,miles}from'./routes.js?v=8.5';import{shopPlan,rangeTo,stale,aisle,ORDER}from'./shop.js?v=8.5';import*as DI from'./diet.js?v=8.5';
-import*as X from'./smart.js?v=8.5';
-import{nutrition}from'./nutr.js?v=8.5';
-import{findPhotos,bestPhoto,photoWords}from'./photos.js?v=8.5';
-const VER='8.5';
-import{api,reset}from'./demo-db.js?v=8.5';const API='';const OFF=()=>{throw new Error('This part is turned off in the demo.')};
+import*as F from'./food.js?v=8.6';
+import{roughRoute,realRoute,miles}from'./routes.js?v=8.6';import{shopPlan,rangeTo,stale,aisle,ORDER}from'./shop.js?v=8.6';import*as DI from'./diet.js?v=8.6';
+import*as X from'./smart.js?v=8.6';
+import{nutrition}from'./nutr.js?v=8.6';
+import{findPhotos,bestPhoto,photoWords}from'./photos.js?v=8.6';
+const VER='8.6';
+import{api,reset}from'./demo-db.js?v=8.6';const API='';const OFF=()=>{throw new Error('This part is turned off in the demo.')};
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#dlg');
 const ls={get(k){try{return localStorage.getItem('mpdemo.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('mpdemo.'+k,v)}catch{}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
