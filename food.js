@@ -362,15 +362,18 @@ export function buyDeltas(item,qty,unit,inv,loc=locFor(item)){const c=info(item)
 export function bestOffer(offers,item,qty,unit,bulk){let best=null;for(const o of offers){const s=conv(item,+o.size,o.unit);let n=1;if(qty!=null&&unit){if(s.unit!==unit)continue;n=Math.max(1,Math.ceil(qty/s.qty-.05))}const cost=n*o.price,per=o.price/s.qty,k=bulk?per:cost+per*1e-4;if(!best||k<best.k)best={o,n,cost,per,k,size:s}}return best}
 // choose stores: every combination up to `max`, each extra stop has to save more than stopCost
 // opts: max stores, stopCost, bulk (allow big packages of things that keep), picks {item:{s:store,z:size}}, rate ($/hour of driving), extra(stores)=added minutes
-export const keeps=i=>i==='butter'||['Baking','Pantry'].includes(info(i).aisle);
+const KEEP=['Baking','Pantry','Sauces','Oil & spices','Snacks','Breakfast','Frozen','Meat & fish'];
+export const keeps=i=>i==='butter'||KEEP.includes(info(i).aisle);
 export const cheapest=A=>A.reduce((b,o)=>!b||o.cost<b.cost-1e-9||Math.abs(o.cost-b.cost)<1e-9&&o.per<b.per?o:b,null),lowUnit=A=>A.reduce((b,o)=>!b||o.per<b.per-1e-12||Math.abs(o.per-b.per)<1e-12&&o.cost<b.cost?o:b,null);
 export function offers(prices,it){const R=[];for(const o of prices){if(o.item!==it.item)continue;const s=conv(it.item,+o.size,o.unit);let n=1;if(it.qty!=null&&it.unit){if(s.unit!==it.unit)continue;n=Math.max(1,Math.ceil(it.qty/s.qty-.05))}R.push({o,n,cost:n*o.price,per:o.price/s.qty,size:s,store:o.store})}return R}
-export function choose(A,item,mode){const c=cheapest(A);if(!c)return null;if(mode==='bulk')return lowUnit(A);if(mode==='auto'&&keeps(item)){const b=lowUnit(A.filter(o=>o.per<=.75*c.per&&o.cost-c.cost<=6));if(b&&b!==c)return{...b,bulk:c}}return c}
-export function planStores(list,prices,stores,{max=2,stopCost=5,bulk=false,picks={},rate=0,extra=null}={}){
+// pct: how much lower the unit price has to be; more: the most extra to spend on one item for a bigger package
+export function choose(A,item,mode,{pct=10,more=15}={}){const c=cheapest(A);if(!c)return null;if(mode==='bulk')return lowUnit(A);if(mode==='auto'&&keeps(item)){const b=lowUnit(A.filter(o=>o.per<=(1-pct/100)*c.per+1e-12&&o.cost-c.cost<=more));if(b&&b!==c)return{...b,bulk:c}}return c}
+export function planStores(list,prices,stores,{max=2,stopCost=5,bulk=false,pct=10,more=15,picks={},rate=0,extra=null}={}){
   const live=stores.map(s=>s.k),on=stores.filter(s=>s.enabled).map(s=>s.k),priced=[],unpriced=[],ev=new Map(),forced=new Set(),mode=i=>picks[i]?.z||(bulk?'auto':'need');
   for(const it of list){const A=offers(prices,it).filter(o=>live.includes(o.store));if(!A.length){unpriced.push(it);continue}priced.push(it);const f=picks[it.item]?.s,fx=f&&A.some(o=>o.store===f)?f:null;if(fx)forced.add(fx);ev.set(it,{A,f:fx,low:cheapest(A).cost})}
   const F=[...forced],free=on.filter(k=>!forced.has(k)),top=[];
-  const evalSet=set=>{const all=new Set([...F,...set]);let cost=0,miss=0,total=0;const pick=new Map();for(const it of priced){const e=ev.get(it),b=choose(e.A.filter(o=>e.f?o.store===e.f:all.has(o.store)),it.item,mode(it.item));if(b){total+=b.cost;pick.set(it,b)}else{miss++;cost+=e.low+10}}return{set:[...all],n:set.length,pick,miss,total,score:cost+total+stopCost*Math.max(0,set.length-1)}};
+  // stores are compared on unit price for bulk packages: what the needed amount costs at the bulk price, since the rest gets used later
+  const evalSet=set=>{const all=new Set([...F,...set]);let cost=0,miss=0,total=0,eff=0;const pick=new Map();for(const it of priced){const e=ev.get(it),b=choose(e.A.filter(o=>e.f?o.store===e.f:all.has(o.store)),it.item,mode(it.item),{pct,more});if(b){total+=b.cost;eff+=b.bulk?Math.min(b.cost,b.per*b.bulk.n*b.bulk.size.qty):b.cost;pick.set(it,b)}else{miss++;cost+=e.low+10}}return{set:[...all],n:set.length,pick,miss,total,score:cost+eff+stopCost*Math.max(0,set.length-1)}};
   const M=Math.max(max,4),go=(i,set)=>{if(set.length||F.length){const r=evalSet(set),z=set.length,b=top[z];if(!b||r.score<b.score-1e-9){if(rate&&extra)r.score+=extra(r.set)/60*rate;if(!b||r.score<b.score-1e-9)top[z]=r}}if(set.length>=M)return;for(let j=i;j<free.length;j++)go(j+1,[...set,free[j]])};
   if(priced.length)go(0,[]);let best=null;const byN=[];for(let n=0;n<=M;n++){if(top[n]&&(!best||top[n].score<best.score-1e-9))best=top[n];byN[n]=best}
   best=byN[max]||null;if(best){const used=new Set([...best.pick.values()].map(b=>b.store));best={...best,set:best.set.filter(k=>used.has(k)),forced:F}}
