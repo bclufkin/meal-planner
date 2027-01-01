@@ -1,5 +1,5 @@
 // What one person eats each day, compared with the targets they set. Everything here is an estimate from the recipes.
-import{nutrition}from'./nutr.js?v=8.03';import{inKind}from'./food.js?v=8.03';
+import{nutrition}from'./nutr.js?v=8.1';import{inKind}from'./food.js?v=8.1';
 export const KEYS=[['kcal','Calories',''],['p','Protein','g'],['c','Carbs','g'],['f','Fat','g'],['fb','Fiber','g'],['fv','Fruit and veg','cups']];
 const MEALS=['breakfast','lunch','dinner'],out=t=>/^(Eating out|Friend's house|Takeout)(:|$)/.test(t||'');
 // a typed-in number wins; otherwise the recipe's own or estimated values
@@ -14,6 +14,6 @@ export function swaps(plan,D,who,T,RM,from){if(!T.kcal&&!T.p)return[];const O=[]
   for(const x of D){if(!x.full||x.d<from||x.rough.length)continue;const now=off(x.t,T);if(now<.12)continue;let best=null;
     for(const p of x.L){const r=RM.get(p.recipe_id);if(!r||p.state!=='planned'||p.leftover_of||p.kcal!=null||r.kind==='quick'||r.kind==='side'||!['lunch','dinner'].includes(p.slot)||plan.some(q=>q!==p&&(q.leftover_of===p.recipe_id||q.recipe_id===p.recipe_id)))continue;const a=nutrition(r);if(!a)continue;
       for(const c of RM.values()){if(used.has(c.id)||c.archived||c.kind==='quick'||c.kind==='side'||!c.ingredients?.length||!inKind(c,p.slot)||c.rating_brad&&c.rating_brad<3||c.rating_wes&&c.rating_wes<3)continue;const n=nutrition(c);if(!n||n.kcal<200)continue;
-        const t={kcal:x.t.kcal-a.kcal+n.kcal,p:x.t.p-(a.p||0)+(n.p||0)},s=off(t,T)-((c.rating_brad||0)+(c.rating_wes||0))*.004;if(s<now-.08&&(!best||s<best.s))best={s,p,r:c,t,d:x.d}}}
+        const t={kcal:x.t.kcal-a.kcal+n.kcal,p:x.t.p-(a.p||0)+(n.p||0)},s=off(t,T)-((c.rating_brad||0)+(c.rating_wes||0))*.004-(c.fav?.03:0);if(s<now-.08&&(!best||s<best.s))best={s,p,r:c,t,d:x.d}}}
     if(best){O.push(best);used.add(best.r.id)}}
   return O.sort((a,b)=>a.d<b.d?-1:1).slice(0,3)}
