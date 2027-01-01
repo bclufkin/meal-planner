@@ -113,6 +113,9 @@ pork|pork|Meat & fish|g|225
 beef chuck roast|chuck|pot roast|beef roast|stew(ing)? (meat|beef)|beef stew|Meat & fish|g|225
 steak|steak|sirloin|filet|flank|brisket|round roast|eye of round|london broil|Meat & fish|g|225|280
 shrimp|shrimp|prawn|Meat & fish|g|225|15
+salmon|salmon|Meat & fish|g|225|170
+lentils|lentils?|Pantry|g|200
+hummus|hummus|Refrigerated|g|246
 tofu|tofu|Produce|g|250|400
 garlic powder|garlic (powder|granules)|granulated garlic|Oil & spices|ml|||L
 garlic salt|garlic salt|Oil & spices|ml|||L
