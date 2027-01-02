@@ -372,7 +372,7 @@ export function buyDeltas(item,qty,unit,inv,loc=locFor(item)){const c=info(item)
 // sold by weight: "per lb" products are bought to the nearest 1/4 lb, everything else in whole packages
 export const weighed=o=>o.unit==='lb'&&+o.size===1&&/\b(per|by the) lb$/i.test(o.product||'');
 const packs=(qty,s,o)=>weighed(o)?Math.max(.25,Math.ceil(qty/s.qty*4-.05)/4):Math.max(1,Math.ceil(qty/s.qty-.05));
-export const amt=o=>weighed(o.o)?fmt(o.size.qty*o.n,o.size.unit):`${o.n>1?o.n+' × ':''}${fmt(o.size.qty,o.size.unit)}`,times=o=>weighed(o.o)?amt(o)+' × ':o.n>1?o.n+' × ':'';
+export const amt=o=>weighed(o.o)?fmt(o.n*453.6,'g'):`${o.n>1?o.n+' × ':''}${fmt(o.size.qty,o.size.unit)}`,times=o=>weighed(o.o)?amt(o)+' × ':o.n>1?o.n+' × ':'';
 // cheapest way to buy `qty` of an item from one store's offers
 export function bestOffer(offers,item,qty,unit,bulk){let best=null;for(const o of offers){const s=conv(item,+o.size,o.unit);let n=1;if(qty!=null&&unit){if(s.unit!==unit)continue;n=packs(qty,s,o)}const cost=n*o.price,per=o.price/s.qty,k=bulk?per:cost+per*1e-4;if(!best||k<best.k)best={o,n,cost,per,k,size:s}}return best}
 // choose stores: every combination up to `max`, each extra stop has to save more than stopCost
