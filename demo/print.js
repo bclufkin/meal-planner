@@ -1,6 +1,6 @@
 // The weekly plan as a printable book: cover with the week, defrosting and prep; shopping list; then one page per meal.
-import*as F from'./food.js?v=10.21';import{nutrition}from'./nutr.js?v=10.21';import*as X from'./smart.js?v=10.21';import{shopPlan,rangeTo,aisle,ORDER}from'./shop.js?v=10.21';import{roughRoute}from'./routes.js?v=10.21';import{entry}from'./diet.js?v=10.21';import{timeline,leftovers,span}from'./book.js?v=10.21';import{cost}from'./units.js?v=10.21';
-import{api}from'./demo-db.js?v=10.21';
+import*as F from'./food.js?v=10.22';import{nutrition}from'./nutr.js?v=10.22';import*as X from'./smart.js?v=10.22';import{shopPlan,rangeTo,aisle,ORDER}from'./shop.js?v=10.22';import{roughRoute}from'./routes.js?v=10.22';import{entry}from'./diet.js?v=10.22';import{timeline,leftovers,span}from'./book.js?v=10.22';import{cost}from'./units.js?v=10.22';
+import{api}from'./demo-db.js?v=10.22';
 const key='demo',q=new URLSearchParams(location.search);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),D=s=>new Date(s+'T12:00'),plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},fm=(s,o)=>D(s).toLocaleDateString('en-US',o),today=iso(new Date());
@@ -72,7 +72,7 @@ async function build(){const[R,plan,inv,list,settings,stores,prices,clog]=await 
 const usd=n=>'$'+n.toFixed(2);
 function shopPage(S,RM,end){const mode=q.get('m')==='quick'?'quick':'big',set=(k,d)=>S.settings.find(x=>x.k===k)?.v??d,pl=set('places',{}),at=/at=(-?[\d.]+),(-?[\d.]+)/.exec(location.hash),s=q.get('s')||'here';let to=rangeTo(mode);if(end&&end>to)to=end;
   const{L,check,P,ks,st,home}=shopPlan(S,RM,{to,mode,st:s==='here'?(at?{lat:+at[1],lon:+at[2]}:null):pl[s]}),B=P.best,sn=k=>S.stores.find(x=>x.k===k)?.name||k,by=(I,f)=>{const M=new Map();for(const x of[...I].sort((a,b)=>ORDER.indexOf(aisle(a))-ORDER.indexOf(aisle(b))))(M.get(f(x))||M.set(f(x),[]).get(f(x))).push(x);return M};
-  const row=(x,tag)=>{const o=B?.pick.get(x);return`<p><span class="box"></span><span>${esc(F.pretty(x.item))}${o?` <i>${tag?esc(sn(o.store))+', ':''}buy ${o.n>1?o.n+' × ':''}${F.fmt(o.size.qty,o.size.unit)}, ${usd(o.cost)}${o.o.estimate?' (estimate)':''}</i>`:''}</span><b>${x.qty==null?'':F.fmt(x.qty,x.unit)}</b></p>`},cols=n=>n>80?4:n>18?3:2;
+  const row=(x,tag)=>{const o=B?.pick.get(x);return`<p><span class="box"></span><span>${esc(F.pretty(x.item))}${o?` <i>${tag?esc(sn(o.store))+', ':''}buy ${F.amt(o)}, ${usd(o.cost)}${o.o.estimate?' (estimate)':''}</i>`:''}</span><b>${x.qty==null?'':F.fmt(x.qty,x.unit)}</b></p>`},cols=n=>n>80?4:n>18?3:2;
   const block=(I,tag)=>`<div class="shop" style="columns:${cols(I.length)}">${[...by(I,aisle)].map(([a,J])=>`<div><h3>${esc(a)}</h3>${J.map(x=>row(x,tag)).join('')}</div>`).join('')}</div>`;
   const order=st&&home&&ks.length?roughRoute(ks,st,home).stops.map(p=>p[0]):ks,G=[...new Set([...order,...ks])].map(k=>[k,L.filter(x=>B?.pick.get(x)?.store===k)]).filter(x=>x[1].length),rest=L.filter(x=>!B?.pick.get(x)),store=q.get('g')!=='aisle'&&B;
   let h=`<section class="buy" data-min=".5"><div class="fit"><h2 class="sec">Shopping list</h2>`;if(!L.length&&!check.length)return h+'<p>You have everything.</p></div></section>';

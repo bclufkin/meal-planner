@@ -1,5 +1,5 @@
 // The weekly email. The app shows it as a preview; tools/digest.mjs makes the copy that gets sent.
-import*as F from'./food.js?v=10.21';import*as X from'./smart.js?v=10.21';import{shopPlan,stale,aisle,ORDER,plus,todayIs}from'./shop.js?v=10.21';import*as SV from'./save.js?v=10.21';import{roughRoute}from'./routes.js?v=10.21';
+import*as F from'./food.js?v=10.22';import*as X from'./smart.js?v=10.22';import{shopPlan,stale,aisle,ORDER,plus,todayIs}from'./shop.js?v=10.22';import*as SV from'./save.js?v=10.22';import{roughRoute}from'./routes.js?v=10.22';
 export const PARTS={week:'The week',prep:'Prep and defrosting',shop:'Shopping list',soon:'Use soon',saved:'Money saved'};
 // S holds everything saved; recipes need .parsed
 export function buildMail(S){const RM=new Map(S.recipes.map(r=>[r.id,r])),D=s=>new Date(s+'T12:00'),f=(s,o)=>D(s).toLocaleDateString('en-US',o),set=(k,d)=>S.settings.find(x=>x.k===k)?.v??d,esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),money=n=>'$'+Number(n).toFixed(2);

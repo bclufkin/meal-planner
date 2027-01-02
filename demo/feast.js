@@ -1,5 +1,5 @@
 // A big meal on one day: how much to make, what to do on which day, and how to share the oven.
-import*as X from'./smart.js?v=10.21';import{inKind}from'./food.js?v=10.21';import{timeOf,span}from'./book.js?v=10.21';
+import*as X from'./smart.js?v=10.22';import{inKind}from'./food.js?v=10.22';import{timeOf,span}from'./book.js?v=10.22';
 export const plus=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const mins=t=>{const[h,m]=String(t||'17:00').split(':').map(Number);return h*60+(m||0)};
 export const at=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60);return`${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`};

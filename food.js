@@ -369,14 +369,18 @@ export function cookDeltas(lines,inv){const D=[],miss=[];const left=new Map(inv.
 // a new purchase is its own lot (so each keeps its own date), except pantry goods, which just top up
 export function buyDeltas(item,qty,unit,inv,loc=locFor(item)){const c=info(item);if(c.level||qty==null){const r=inv.find(r=>r.item===item&&!r.leftover);return[r?{id:r.id,level:'full'}:{item,level:'full',loc}]}
   const b=conv(item,qty,unit);const r=inv.find(r=>r.item===item&&!r.leftover&&r.unit===b.unit&&r.loc==='pantry'&&loc==='pantry'&&!COUNTER.has(item));return[r?{id:r.id,delta:b.qty}:{item,qty:b.qty,unit:b.unit,loc}]}
+// sold by weight: "per lb" products are bought to the nearest 1/4 lb, everything else in whole packages
+export const weighed=o=>o.unit==='lb'&&+o.size===1&&/\b(per|by the) lb$/i.test(o.product||'');
+const packs=(qty,s,o)=>weighed(o)?Math.max(.25,Math.ceil(qty/s.qty*4-.05)/4):Math.max(1,Math.ceil(qty/s.qty-.05));
+export const amt=o=>weighed(o.o)?fmt(o.size.qty*o.n,o.size.unit):`${o.n>1?o.n+' × ':''}${fmt(o.size.qty,o.size.unit)}`,times=o=>weighed(o.o)?amt(o)+' × ':o.n>1?o.n+' × ':'';
 // cheapest way to buy `qty` of an item from one store's offers
-export function bestOffer(offers,item,qty,unit,bulk){let best=null;for(const o of offers){const s=conv(item,+o.size,o.unit);let n=1;if(qty!=null&&unit){if(s.unit!==unit)continue;n=Math.max(1,Math.ceil(qty/s.qty-.05))}const cost=n*o.price,per=o.price/s.qty,k=bulk?per:cost+per*1e-4;if(!best||k<best.k)best={o,n,cost,per,k,size:s}}return best}
+export function bestOffer(offers,item,qty,unit,bulk){let best=null;for(const o of offers){const s=conv(item,+o.size,o.unit);let n=1;if(qty!=null&&unit){if(s.unit!==unit)continue;n=packs(qty,s,o)}const cost=n*o.price,per=o.price/s.qty,k=bulk?per:cost+per*1e-4;if(!best||k<best.k)best={o,n,cost,per,k,size:s}}return best}
 // choose stores: every combination up to `max`, each extra stop has to save more than stopCost
 // opts: max stores, stopCost, bulk (allow big packages of things that keep), picks {item:{s:store,z:size}}, rate ($/hour of driving), extra(stores)=added minutes
 const KEEP=['Baking','Pantry','Sauces','Oil & spices','Snacks','Breakfast','Frozen','Meat & fish'];
 export const keeps=i=>i==='butter'||KEEP.includes(info(i).aisle);
 export const cheapest=A=>A.reduce((b,o)=>!b||o.cost<b.cost-1e-9||Math.abs(o.cost-b.cost)<1e-9&&o.per<b.per?o:b,null),lowUnit=A=>A.reduce((b,o)=>!b||o.per<b.per-1e-12||Math.abs(o.per-b.per)<1e-12&&o.cost<b.cost?o:b,null);
-export function offers(prices,it){const R=[];for(const o of prices){if(o.item!==it.item)continue;const s=conv(it.item,+o.size,o.unit);let n=1;if(it.qty!=null&&it.unit){if(s.unit!==it.unit)continue;n=Math.max(1,Math.ceil(it.qty/s.qty-.05))}R.push({o,n,cost:n*o.price,per:o.price/s.qty,size:s,store:o.store})}return R}
+export function offers(prices,it){const R=[];for(const o of prices){if(o.item!==it.item)continue;const s=conv(it.item,+o.size,o.unit);let n=1;if(it.qty!=null&&it.unit){if(s.unit!==it.unit)continue;n=packs(it.qty,s,o)}R.push({o,n,cost:n*o.price,per:o.price/s.qty,size:s,store:o.store})}return R}
 // pct: how much lower the unit price has to be; more: the most extra to spend on one item for a bigger package
 export function choose(A,item,mode,{pct=10,more=15}={}){const c=cheapest(A);if(!c)return null;if(mode==='bulk')return lowUnit(A);if(mode==='auto'&&keeps(item)){const b=lowUnit(A.filter(o=>o.per<=(1-pct/100)*c.per+1e-12&&o.cost-c.cost<=more));if(b&&b!==c)return{...b,bulk:c}}return c}
 export function planStores(list,prices,stores,{max=2,stopCost=5,bulk=false,pct=10,more=15,picks={},rate=0,extra=null}={}){

@@ -1,5 +1,5 @@
 // What goes with what: which parts of a meal a dish covers, how flavors and cuisines get along, and which sides suit which mains.
-import*as F from'./food.js?v=10.21';import*as X from'./smart.js?v=10.21';import{cover}from'./week.js?v=10.21';
+import*as F from'./food.js?v=10.22';import*as X from'./smart.js?v=10.22';import{cover}from'./week.js?v=10.22';
 export const ROLE={main:'Main dish',side:'Side dish',full:'Complete meal'},PART={protein:'protein',starch:'starch',veg:'vegetable'};
 const memo=(r,k,f)=>{if(!(k in r))Object.defineProperty(r,k,{value:f(),configurable:true});return r[k]};
 const T=r=>memo(r,'_pt',()=>String(r.title||'').toLowerCase()),txt=r=>memo(r,'_px',()=>(T(r)+'\n'+(r.ingredients||[]).join('\n')).toLowerCase().replace(/(onion|garlic|chili|mustard) powder/g,'$1').replace(/(chicken|beef|vegetable) (broth|stock|bouillon)/g,''));
