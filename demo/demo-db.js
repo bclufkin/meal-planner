@@ -1,5 +1,5 @@
 // The demo's stand-in for the server: everything lives in this browser and nothing is sent anywhere.
-import{make}from'./demo-data.js?v=10.2';
+import{make}from'./demo-data.js?v=10.21';
 const KEY='mpdemo.db',day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let D=null;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 // starts fresh on a new day, so the sample week is always current

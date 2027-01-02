@@ -1,5 +1,6 @@
 // Every version, newest first. Add a line here with each release.
 export const LOG=[
+['10.21','2027-01-01',['Fixed searching for a packaged food by name']],
 ['10.2','2027-01-01',['Cooking guide under Meals: temperatures, storage, turkey, jam, measuring, swaps and more, plus pages you add yourselves','Food check: scan a barcode or search to see a packaged food\'s rating, additives and nutrition, from Open Food Facts','Version history','Meals filters tidied into one panel on tablets and computers','The title bar of the Mac app matches the tab you\'re on','New Instructions icon','Ingredients and steps filled in for 19 recipes that were only links','Using the Save bookmark on a recipe that\'s already filled in now brings over just its photo','Hamburger buns, leeks, tahini and a few other foods are read correctly']],
 ['10.1','2027-01-01',['Receipt photos: Claude reads what you bought and paid','Check things off without a signal, and it syncs later','Cook mode with one step at a time and timers','Copy another week into this one\'s empty spots','Swaps for missing ingredients','Cooking notes that come back next time','Big meals, with a schedule for shopping, thawing and the oven']],
 ['10.0','2027-01-01',['Nutrition dials change color gradually from under to over target']],

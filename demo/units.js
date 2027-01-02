@@ -1,5 +1,5 @@
 // Shows an ingredient line at any batch size, in US or metric amounts, keeping the recipe's own wording.
-import{conv,fmt,U,info}from'./food.js?v=10.2';
+import{conv,fmt,U,info}from'./food.js?v=10.21';
 const V={'½':.5,'⅓':1/3,'⅔':2/3,'¼':.25,'¾':.75,'⅛':.125,'⅜':.375,'⅝':.625,'⅞':.875,'⅙':1/6,'⅕':.2},FC={'1/2':'½','1/3':'⅓','2/3':'⅔','1/4':'¼','3/4':'¾','1/8':'⅛','3/8':'⅜','5/8':'⅝','7/8':'⅞'};
 const N='(?:\\d+\\s*[½⅓⅔¼¾⅛⅜⅝⅞⅙⅕]|\\d+/\\d+|\\d*\\.?\\d+|[½⅓⅔¼¾⅛⅜⅝⅞⅙⅕])';
 const num=s=>{const m=/^(\d+)?\s*([½⅓⅔¼¾⅛⅜⅝⅞⅙⅕])$/.exec(s);if(m)return(+m[1]||0)+V[m[2]];if(/\//.test(s)){const[a,b]=s.split('/');return a/b}return+s};

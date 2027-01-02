@@ -1,6 +1,6 @@
 // The weekly plan as a printable book: cover with the week, defrosting and prep; shopping list; then one page per meal.
-import*as F from'./food.js?v=10.2';import{nutrition}from'./nutr.js?v=10.2';import*as X from'./smart.js?v=10.2';import{shopPlan,rangeTo,aisle,ORDER}from'./shop.js?v=10.2';import{roughRoute}from'./routes.js?v=10.2';import{entry}from'./diet.js?v=10.2';import{timeline,leftovers,span}from'./book.js?v=10.2';import{cost}from'./units.js?v=10.2';
-import{api}from'./demo-db.js?v=10.2';
+import*as F from'./food.js?v=10.21';import{nutrition}from'./nutr.js?v=10.21';import*as X from'./smart.js?v=10.21';import{shopPlan,rangeTo,aisle,ORDER}from'./shop.js?v=10.21';import{roughRoute}from'./routes.js?v=10.21';import{entry}from'./diet.js?v=10.21';import{timeline,leftovers,span}from'./book.js?v=10.21';import{cost}from'./units.js?v=10.21';
+import{api}from'./demo-db.js?v=10.21';
 const key='demo',q=new URLSearchParams(location.search);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),D=s=>new Date(s+'T12:00'),plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},fm=(s,o)=>D(s).toLocaleDateString('en-US',o),today=iso(new Date());

@@ -208,5 +208,6 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 button.ver{color:inherit;min-height:32px;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}.lgd{display:grid;gap:10px}.lgd h3{font-size:19px;padding-top:12px;border-top:1px solid var(--line)}.lgv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}.lgv ul{margin:0;padding-left:18px;display:grid;gap:3px}
 /* the installed Mac app colors its title bar from whatever sits at the very top */
 @media(min-width:1000px) and (display-mode:standalone){body::before{height:5px}}
+@media(min-width:1000px) and (max-width:1320px){#hdr{gap:0 10px}button.ver{min-height:0;padding-bottom:4px}}
 
 #demo-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--sunt);color:var(--sun);font-size:14px;padding:8px 16px;margin-top:env(safe-area-inset-top)}#demo-bar+#hdr{padding-top:6px}@media(min-width:1000px){#demo-bar{padding:10px 36px;margin-top:0}#demo-bar+#hdr{padding-top:24px}}#demo-bar button{flex:none;min-height:38px;padding:6px 12px;border-radius:9px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:600}
