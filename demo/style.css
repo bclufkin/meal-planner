@@ -210,4 +210,4 @@ button.ver{color:inherit;min-height:32px;text-decoration:underline;text-decorati
 @media(min-width:1000px) and (display-mode:standalone){body::before{height:5px}}
 @media(min-width:1000px) and (max-width:1320px){#hdr{gap:0 10px}button.ver{min-height:0;padding-bottom:4px}}
 
-#demo-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--sunt);color:var(--sun);font-size:14px;padding:8px 16px;margin-top:env(safe-area-inset-top)}#demo-bar+#hdr{padding-top:6px}@media(min-width:1000px){#demo-bar{padding:10px 36px;margin-top:0}#demo-bar+#hdr{padding-top:24px}}#demo-bar button{flex:none;min-height:38px;padding:6px 12px;border-radius:9px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:600}
+#demo-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--sunt);color:var(--sun);font-size:14px;padding:8px 16px}@media(min-width:1000px){#demo-bar{padding:10px 36px}}#demo-bar button{flex:none;min-height:38px;padding:6px 12px;border-radius:9px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:600}

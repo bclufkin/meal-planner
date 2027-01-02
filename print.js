@@ -1,5 +1,6 @@
 // The weekly plan as a printable book: cover with the week, defrosting and prep; shopping list; then one page per meal.
-import*as F from'./food.js?v=10.22';import{nutrition}from'./nutr.js?v=10.22';import*as X from'./smart.js?v=10.22';import{shopPlan,rangeTo,aisle,ORDER}from'./shop.js?v=10.22';import{roughRoute}from'./routes.js?v=10.22';import{entry}from'./diet.js?v=10.22';import{timeline,leftovers,span}from'./book.js?v=10.22';import{cost}from'./units.js?v=10.22';
+import{adjust}from'./cost.js?v=10.3';
+import*as F from'./food.js?v=10.3';import{nutrition}from'./nutr.js?v=10.3';import*as X from'./smart.js?v=10.3';import{shopPlan,rangeTo,aisle,ORDER}from'./shop.js?v=10.3';import{roughRoute}from'./routes.js?v=10.3';import{entry}from'./diet.js?v=10.3';import{timeline,leftovers,span}from'./book.js?v=10.3';import{cost}from'./units.js?v=10.3';
 const API='https://odukdqyxjtccofbslypj.supabase.co',PK='sb_publishable_v6jzqMsOU4JArByNtqatug_VhTcI8Tk';
 const key=(/k=([\w-]+)/.exec(location.hash)||[])[1]||localStorage.getItem('mp.key')||'',q=new URLSearchParams(location.search);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -22,7 +23,8 @@ export function amounts(raw,l,m){const x=LEAD.exec(raw.replace(/⁄/g,'/')),met=
 
 // closes this tab if the app opened it; where it took over the app's own window (iPhone Home Screen), goes back to the app
 document.getElementById('back').onclick=()=>{const w=q.get('w');try{if(/^\d{4}-\d\d-\d\d$/.test(w||''))localStorage.setItem('mp.backwk',w)}catch{}window.close();setTimeout(()=>{location.href='./'+(key&&key!=='demo'?'#k='+key:'')},200)};
-async function build(){const[R,plan,inv,list,settings,stores,prices,clog]=await Promise.all([get('recipes','&archived=is.false'),get('plan',`&day=gte.${plus(today,-14)}&order=day,id`),get('inventory'),get('list_items','&order=id'),get('settings'),get('stores','&order=sort'),get('prices','&order=id'),get('cook_log','&order=id.desc').catch(()=>[])]);
+async function build(){const[R,plan,inv,list,settings,stores,raw,paid,clog]=await Promise.all([get('recipes','&archived=is.false'),get('plan',`&day=gte.${plus(today,-14)}&order=day,id`),get('inventory'),get('list_items','&order=id'),get('settings'),get('stores','&order=sort'),get('prices','&order=id'),get('purchases',`&undone=is.false&price=gt.0&bought_at=gte.${plus(today,-365)}&limit=1000`).catch(()=>[]),get('cook_log','&order=id.desc').catch(()=>[])]);
+  const prices=adjust({prices:raw,paid,settings},today);
   const RM=new Map(R.map(r=>(r.parsed=(r.ingredients||[]).map(F.parseLine),[r.id,r])));
   const W=q.get('w')&&/^\d{4}-\d\d-\d\d$/.test(q.get('w'))?q.get('w'):monday(plus(today,1)),E=plus(W,6),days=[...Array(7)].map((_,i)=>plus(W,i)),P=plan.filter(p=>p.day>=W&&p.day<=E);
   const only=q.get('only')==='buy',buyPage=()=>shopPage({plan,inventory:inv,list_items:list,settings,stores,prices},RM,only?'':E);if(only)return buyPage();

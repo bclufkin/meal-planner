@@ -1,5 +1,5 @@
 // Works out two things for the printout: when to start each dish so a meal finishes together, and where the leftovers go.
-import{inKind}from'./food.js?v=10.22';
+import{inKind}from'./food.js?v=10.3';
 const plus=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 // total time: saved with the recipe, in its name, or added up from its steps (then it's only about right)
 export function timeOf(r){if(r.minutes)return{min:+r.minutes};const t=/(\d+)[ -]minute/i.exec(r.title||'');if(t)return{min:+t[1],about:true};const s=(r.steps||[]).join(' ').replace(/⁄/g,'/');if(!s||/per pound|overnight|12 to 72/i.test(s))return null;let n=0;
