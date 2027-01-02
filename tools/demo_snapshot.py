@@ -8,8 +8,14 @@ def note(n):
     if not n:return None
     n=re.sub(r'First place, [^.]*\.|State Fair entry[^.]*\.|Your own recipe\.|(Doubled) for the 2026 boxes',lambda m:m[1] or '',n);return re.sub(r'\s+',' ',n).strip() or None
 R=[]
+# NYT Cooking photos stay in the private copy; the demo keeps the free photo it already had
+OLD={}
+try:OLD={r['id']:(r['image'],r['image_credit']) for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'demo-snapshot.json')))['recipes']}
+except OSError:pass
+NY=lambda u:'nyt.com' in (u or '') or 'nytimes.com' in (u or '')
 for r in d['recipes']:
     img=r['image'] if (r['image'] or '').startswith('https://') else None
+    if NY(img):img,r['image_credit']=OLD.get(r['id'],(None,None))
     R.append(dict(id=r['id'],title=r['title'],url=r['url'],source=r['source'],kind=r['kind'],kinds=r['kinds'] or [],tags=r['tags'],servings=r['servings'],yield_text=r['yield_text'],minutes=r['minutes'],ingredients=r['ingredients'] or [],steps=[] if r['url'] or 'NYT' in (r['notes'] or '') else (r['steps'] or []),image=img,image_credit=r['image_credit'],notes=note(r['notes']),rating_alex=None,rating_sam=None,fav=False,cuisine=r.get('cuisine'),difficulty=r.get('difficulty'),role=r.get('role'),parts=r.get('parts'),archived=False,nutrition=r['nutrition'],tools=r['tools'],print=r['print']))
 # the busiest planned week, stored as days from its Monday
 wk={}

@@ -4,8 +4,9 @@ P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';O=P+'demo/';W=
 def names(s):
     s=s.replace('Brad','Alex').replace('brad','alex')
     return re.sub(r'(?<![A-Za-z])wes(?![A-Za-z])','sam',re.sub(r'\bWes\b','Sam',s))
-for f in ['app.js','food.js','nutr.js','photos.js','print.css','print.html','print.js','routes.js','shop.js','week.js','save.js','mail.js','units.js','pair.js','book.js','subs.js','step.js','feast.js','diet.js','smart.js','style.css','index.html']:open(O+f,'w').write(names(open(P+f).read()))
+for f in ['app.js','food.js','nutr.js','photos.js','print.css','print.html','print.js','routes.js','shop.js','week.js','save.js','mail.js','units.js','pair.js','book.js','subs.js','step.js','feast.js','guide.js','off.js','log.js','diet.js','smart.js','style.css','index.html']:open(O+f,'w').write(names(open(P+f).read()))
 shutil.copy(P+'icon.png',O+'icon.png')
+shutil.copytree(P+'vendor',O+'vendor',dirs_exist_ok=True)
 def ed(f,L):
     s=open(O+f).read()
     for a,b in L:
@@ -24,6 +25,7 @@ cut("const prCall=","function priceSheet","const prCall=async()=>OFF();\n")
 s=s.replace("pushon:async e=>{","pushon:async e=>{return toast('Alerts are turned off in the demo.');",1)
 s=s.replace("try{const x=await fetch(API+'/functions/v1/import-recipe'","try{OFF();const x=await fetch(API+'/functions/v1/import-recipe'",1)
 s=s.replace("if(!document.querySelector('link[rel=manifest]'))manifest();","").replace("key='';ls.set('key','');","").replace("key=k;ls.set('key',k)","")
+assert s.count('${nytPhotos()}')==1;s=s.replace('${nytPhotos()}','')
 assert s.count(';flushOut();keepShell()')==1;s=s.replace(';flushOut();keepShell()',';flushOut()')
 s+="\ndocument.getElementById('demo-reset').onclick=()=>{if(confirm('Put the demo back to how it started?'))reset()};\n"
 open(O+'app.js','w').write(s)
@@ -41,5 +43,5 @@ for f in os.listdir(O):
     if f.endswith(('.js','.html')):
         x=open(O+f).read();open(O+f,'w').write(re.sub(r"(\?v=)8\.0\b",r"\g<1>"+ver,x))
 for f in os.listdir(O):
-    if f.endswith('png'):continue
+    if f.endswith('png') or f=='vendor':continue
     x=open(O+f).read();bad=[w for w in [r'\bBrad\b(?! Emerson)','rating_brad','\\bWes\\b','rating_wes','supabase','odukdq','sb_publishable'] if re.search(w,x)];print(f,bad) if bad else None

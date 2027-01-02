@@ -18,6 +18,7 @@ bagels|\\bbagels?\\b(?!.*season)|Bakery|ct
 grapes|\\bgrapes\\b|Produce|g|150
 strawberry banana juice|v8.*(juice|strawberry)|strawberry banana juice|Refrigerated|ml
 soylent powder|soylent|Pantry|g|100
+water chestnuts|water chestnut|Pantry|g|140
 water|^((\\S+ ){0,3}water|ice|ice cubes)$|bamboo skewer|aluminum foil|parchment|^jars|skip
 nonstick spray|cooking spray|non-?stick|pan spray|Oil & spices|ml|||L
 olive oil|olive oil|Oil & spices|ml|216||L
@@ -42,6 +43,14 @@ white chocolate|white (chocolate|baking)|Baking|g|170
 chocolate chips|chocolate chip|chocolate morsel|Baking|g|170
 baking chocolate|chocolate(?!.*(milk|syrup|wafer|sauce))|Baking|g|170
 espresso powder|espresso|instant coffee|Baking|ml|||L
+coffee liqueur|(coffee|orange|almond) liqueur|kahlua|Drinks|ml
+chocolate coffee beans|(chocolate[- ]covered )?(coffee|espresso) beans?(?=.*chocolate)|chocolate[- ]covered (coffee|espresso) beans?|Baking|g||1.5
+pickle juice|pickle (juice|brine)|Pantry|ml
+celery salt|celery salt|Oil & spices|ml|||L
+tahini|tahini|Sauces|ml|||L
+vanilla wafers|vanilla wafers?|nilla wafers?|Snacks|g|80|3.6
+chestnuts|(?<!water )chestnuts?|Produce|g|145
+leeks|leeks?|Produce|ct|89|89
 coffee|coffee|Drinks|g|85
 vanilla extract|vanilla(?!.*(pudding|ice cream|yogurt|wafer|vodka))|Baking|ml|||L
 peppermint extract|(peppermint|mint) extract|Baking|ml|||L
@@ -102,7 +111,7 @@ whole chicken|whole chicken|roasting chicken|chicken.*whole|^chicken$|chicken.*p
 chicken drumsticks|drumstick|chicken leg|Meat & fish|g||110
 ground turkey|ground turkey|Meat & fish|g|225
 turkey|turkey(?!.*(bacon|sausage|stock|broth|drippings))|Meat & fish|g||5900
-ground beef|(ground|minced?) (\\S+ )?(beef|chuck)|(beef|chuck).*ground|hamburger|Meat & fish|g|225
+ground beef|(ground|minced?) (\\S+ )?(beef|chuck)|(beef|chuck).*ground|hamburger(?! (buns?|rolls?|helper))|Meat & fish|g|225
 ground pork|ground pork|Meat & fish|g|225
 italian sausage|sausage|chorizo|Meat & fish|g|225|100
 bacon|bacon|pancetta|Meat & fish|g|225|28
@@ -203,7 +212,7 @@ lemon juice powder|lemon juice powder|Baking|g|144
 quinoa|quinoa|Pantry|g|170
 breadcrumbs|(bread ?|panko)(crumb|\\b.*crumb)|panko|Pantry|g|60
 bread|\\bbread\\b|baguette|brioche|ciabatta|sourdough|bread cube|Bakery|g|40|30
-buns|\\bbuns?\\b|Bakery|ct
+buns|\\bbuns?\\b|(potato|hamburger|slider|brioche) rolls?|Bakery|ct
 tortillas|tortilla|Bakery|ct
 walnuts|walnut|Baking|g|117
 pecans|pecan|Baking|g|109
@@ -221,7 +230,6 @@ liquid smoke|liquid smoke|Sauces|ml|||L
 food coloring|food colou?r|Baking|ml|||L
 ground chicken|ground chicken|Meat & fish|g|225
 bean sprouts|bean sprout|Produce|g|100
-water chestnuts|water chestnut|Pantry|g|140
 fennel|fennel(?!.*seed)|Produce|ct|87|230
 mixed berries|mixed berr|frozen berr|Frozen|g|145
 hoisin|hoisin|Sauces|ml|||L
@@ -309,7 +317,7 @@ export function parseLine(raw){
   }
   s=s.replace(/^[\s/]*(of\s+)?/i,'').replace(/^\/?\s*[\d.]+\s*(g|grams|ml|oz)\b\s*/i,'');
   const c=matchItem(s);
-  if(c&&c.aisle==='skip'||/^((warm|hot|cold|lukewarm|boiling|ice|room temperature|filtered) )*water\b/i.test(s)){r.skip=true;r.item='water';return r}
+  if(c&&c.aisle==='skip'||/^((warm|hot|cold|lukewarm|boiling|ice|room temperature|filtered) )*water\b(?! chestnut)/i.test(s)){r.skip=true;r.item='water';return r}
   r.item=c?c.name:s.replace(/\([^)]*\)/g,' ').split(/,| - |;/)[0].replace(STOP,' ').replace(/[^\w\s'&-]/g,' ').replace(/\s+/g,' ').trim().toLowerCase().slice(0,40);
   if(!r.item){r.skip=true;return r}
   if(/^(serving|topping|garnish)/.test(r.item)||(!c&&/\b(for serving|garnish)\b/i.test(raw)&&q==null))r.optional=true;
