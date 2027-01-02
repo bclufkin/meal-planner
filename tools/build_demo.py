@@ -4,7 +4,7 @@ P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';O=P+'demo/';W=
 def names(s):
     s=s.replace('Brad','Alex').replace('brad','alex')
     return re.sub(r'(?<![A-Za-z])wes(?![A-Za-z])','sam',re.sub(r'\bWes\b','Sam',s))
-for f in ['app.js','food.js','nutr.js','photos.js','print.css','print.html','print.js','routes.js','shop.js','week.js','save.js','mail.js','units.js','pair.js','book.js','diet.js','smart.js','style.css','index.html']:open(O+f,'w').write(names(open(P+f).read()))
+for f in ['app.js','food.js','nutr.js','photos.js','print.css','print.html','print.js','routes.js','shop.js','week.js','save.js','mail.js','units.js','pair.js','book.js','subs.js','step.js','feast.js','diet.js','smart.js','style.css','index.html']:open(O+f,'w').write(names(open(P+f).read()))
 shutil.copy(P+'icon.png',O+'icon.png')
 def ed(f,L):
     s=open(O+f).read()
@@ -24,6 +24,7 @@ cut("const prCall=","function priceSheet","const prCall=async()=>OFF();\n")
 s=s.replace("pushon:async e=>{","pushon:async e=>{return toast('Alerts are turned off in the demo.');",1)
 s=s.replace("try{const x=await fetch(API+'/functions/v1/import-recipe'","try{OFF();const x=await fetch(API+'/functions/v1/import-recipe'",1)
 s=s.replace("if(!document.querySelector('link[rel=manifest]'))manifest();","").replace("key='';ls.set('key','');","").replace("key=k;ls.set('key',k)","")
+assert s.count(';flushOut();keepShell()')==1;s=s.replace(';flushOut();keepShell()',';flushOut()')
 s+="\ndocument.getElementById('demo-reset').onclick=()=>{if(confirm('Put the demo back to how it started?'))reset()};\n"
 open(O+'app.js','w').write(s)
 t=open(O+'print.js').read()

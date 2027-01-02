@@ -1,5 +1,5 @@
 // Builds a week of meals for the empty spots, led by what's already in the kitchen.
-import*as F from'./food.js?v=10.0';import*as X from'./smart.js?v=10.0';
+import*as F from'./food.js?v=10.1';import*as X from'./smart.js?v=10.1';
 const plus=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},gap=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5),dow=d=>new Date(d+'T12:00').getDay();
 // what one batch needs, without spices, oils and other things nobody measures
 function lines(r){if(r._n2)return r._n2;const M=new Map();for(const l of r.parsed||[]){if(l.skip||l.optional||!l.item||/^(ice )?water$|^ice$/.test(l.item)||F.info(l.item).level)continue;const k=l.item+'|'+l.unit,e=M.get(k)||{item:l.item,unit:l.unit,qty:null};if(l.qty!=null)e.qty=(e.qty||0)+l.qty;M.set(k,e)}const L=[...M.values()];Object.defineProperty(r,'_n2',{value:L,configurable:true});return L}
